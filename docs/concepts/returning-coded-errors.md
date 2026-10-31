@@ -5,8 +5,7 @@
 Model binding validation turns invalid input into [`CodedError`](xref:MRX.Core.Common.ModelBinding.CodedError)
 instances automatically. Errors that only your own code can detect — a business rule, the state of a
 resource — need the same response shape so that the client can handle them the same way.
-The `CodedErrors` extension methods on `ControllerBase`
-([`ControllerBaseExtensions`](xref:MRX.Core.ControllerBaseExtensions)) return that shape from an action:
+The `CodedErrors` extension methods on `ControllerBase` return that shape from an action:
 
 ```csharp
 [HttpPost("{id}/ship")]

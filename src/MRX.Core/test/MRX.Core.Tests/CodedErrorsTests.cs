@@ -65,9 +65,10 @@ public class CodedErrorsTests(TestFactory factory) : IClassFixture<TestFactory>
         Dictionary<string, CodedError[]> errors =
             raw.Deserialize<Dictionary<string, CodedError[]>>(JsonSerializerOptions.Web)!;
 
-        Assert.Equal(["name", "age"], errors.Keys);
-        Assert.Equal([new CodedError("A", "first"), new CodedError("B", "second")], errors["name"]);
-        Assert.Equal([new CodedError("C", "third")], errors["age"]);
+        // Keys are normalized with the casing configured in the SDK options (SnakeCaseUpper in the test host)
+        Assert.Equal(["NAME", "AGE"], errors.Keys);
+        Assert.Equal([new CodedError("A", "first"), new CodedError("B", "second")], errors["NAME"]);
+        Assert.Equal([new CodedError("C", "third")], errors["AGE"]);
     }
 
     [Fact]
@@ -78,6 +79,6 @@ public class CodedErrorsTests(TestFactory factory) : IClassFixture<TestFactory>
         Assert.Equal(HttpStatusCode.Conflict, res.StatusCode);
         ProblemDetails problem = (await res.Content.ReadFromJsonAsync<ProblemDetails>())!;
         Assert.Equal("Keyed title", problem.Title);
-        Assert.Contains("name", ((JsonElement)problem.Extensions["errors"]!).EnumerateObject().Select(p => p.Name));
+        Assert.Contains("NAME", ((JsonElement)problem.Extensions["errors"]!).EnumerateObject().Select(p => p.Name));
     }
 }

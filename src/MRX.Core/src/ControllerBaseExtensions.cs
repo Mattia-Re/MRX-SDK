@@ -1,8 +1,12 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
 using MRX.Core.Common.ModelBinding;
+using MRX.Core.ModelBinding;
 using MRX.Core.ModelBinding.Attributes;
+using JsonPathMatching = MRX.Json.Path.JsonPathMatching;
 
 namespace MRX.Core;
 
@@ -81,7 +85,7 @@ public static class ControllerBaseExtensions
             ObjectResult result = controller.Problem(detail, null, statusCode, title, type);
 
             if (result.Value is ProblemDetails problemDetails)
-                problemDetails.Extensions["errors"] = errors;
+                problemDetails.Extensions["errors"] = NormalizeKeys(controller, errors);
 
             // The client requires this header to map errors; the validator only sets it during model validation.
             bool disambiguated = controller.ControllerContext.ActionDescriptor?.EndpointMetadata
@@ -91,6 +95,26 @@ public static class ControllerBaseExtensions
 
             return result;
         }
+    }
+
+    /// <summary>
+    ///     Applies the <see cref="ModelBindingOptions.ErrorKeyNamingPolicy" /> configured in the SDK options to every
+    ///     JSON path token of the error keys, so they match the casing of model binding validation errors (ADR-001).
+    ///     Keys that collapse to the same value are merged. The root key (<c>$</c>) has no word tokens and is untouched.
+    /// </summary>
+    private static Dictionary<string, CodedError[]> NormalizeKeys(ControllerBase controller,
+        Dictionary<string, CodedError[]> errors)
+    {
+        ModelBindingOptions? options = controller.HttpContext?.RequestServices
+            .GetService<IOptions<ModelBindingOptions>>()?.Value;
+
+        if (options is null)
+            return errors;
+
+        return errors
+            .GroupBy(e => JsonPathMatching.JsonPathKeys()
+                .Replace(e.Key, m => options.ErrorKeyNamingPolicy.ConvertName(m.Value)))
+            .ToDictionary(g => g.Key, g => g.SelectMany(e => e.Value).ToArray());
     }
 
     private static Dictionary<string, CodedError[]> RootErrors(CodedError[] errors) =>
