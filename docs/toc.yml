@@ -10,6 +10,8 @@
       href: concepts/feature-discovery.md
     - name: Root-Level Errors
       href: concepts/root-level-errors.md
+    - name: Returning Coded Errors
+      href: concepts/returning-coded-errors.md
     - name: Model Node Accessors
       href: concepts/model-node-accessors.md
     - name: Internal Rewrites

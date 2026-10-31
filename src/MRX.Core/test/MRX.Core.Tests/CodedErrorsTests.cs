@@ -1,0 +1,83 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using Microsoft.AspNetCore.Mvc;
+using MRX.Core.Common.ModelBinding;
+using MRX.Core.Tests.Setup;
+
+namespace MRX.Core.Tests;
+
+public class CodedErrorsTests(TestFactory factory) : IClassFixture<TestFactory>
+{
+    private readonly HttpClient _client = factory.CreateClient();
+
+    [Fact]
+    public async Task Defaults_to_bad_request_with_errors_under_root_key()
+    {
+        HttpResponseMessage res = await _client.GetAsync("/coded-errors/default");
+
+        Assert.Equal(HttpStatusCode.BadRequest, res.StatusCode);
+        ProblemDetails problem = (await res.Content.ReadFromJsonAsync<ProblemDetails>())!;
+        Assert.Equal("Bad request", problem.Title);
+        Assert.Equal(400, problem.Status);
+
+        // Must be readable the same way the auto wiring client reads it
+        // (the server emits web-style camelCase members, so deserialize case-insensitively like the client does)
+        JsonElement raw = (JsonElement)problem.Extensions["errors"]!;
+        Dictionary<string, CodedError[]> errors =
+            raw.Deserialize<Dictionary<string, CodedError[]>>(JsonSerializerOptions.Web)!;
+        CodedError[] root = Assert.Single(errors).Value;
+        Assert.Equal("$", errors.Keys.Single());
+        Assert.Equal([new CodedError("A", "first"), new CodedError("B", "second")], root);
+    }
+
+    [Fact]
+    public async Task Fill_ins_override_problem_defaults()
+    {
+        HttpResponseMessage res = await _client.GetAsync("/coded-errors/custom");
+
+        Assert.Equal((HttpStatusCode)422, res.StatusCode);
+        ProblemDetails problem = (await res.Content.ReadFromJsonAsync<ProblemDetails>())!;
+        Assert.Equal("Custom title", problem.Title);
+        Assert.Equal("/errors/custom", problem.Type);
+        Assert.Equal("custom detail", problem.Detail);
+        Assert.Equal(422, problem.Status);
+    }
+
+    [Theory]
+    [InlineData("/coded-errors/default", "false")]
+    [InlineData("/coded-errors/disambiguate", "true")]
+    public async Task Sets_disambiguated_header_required_by_auto_wiring(string url, string expected)
+    {
+        HttpResponseMessage res = await _client.GetAsync(url);
+
+        Assert.Equal(expected, Assert.Single(res.Headers.GetValues("X-Disambiguated")));
+    }
+
+    [Fact]
+    public async Task Keyed_overload_groups_errors_by_key()
+    {
+        HttpResponseMessage res = await _client.GetAsync("/coded-errors/keyed");
+
+        Assert.Equal(HttpStatusCode.BadRequest, res.StatusCode);
+        ProblemDetails problem = (await res.Content.ReadFromJsonAsync<ProblemDetails>())!;
+        JsonElement raw = (JsonElement)problem.Extensions["errors"]!;
+        Dictionary<string, CodedError[]> errors =
+            raw.Deserialize<Dictionary<string, CodedError[]>>(JsonSerializerOptions.Web)!;
+
+        Assert.Equal(["name", "age"], errors.Keys);
+        Assert.Equal([new CodedError("A", "first"), new CodedError("B", "second")], errors["name"]);
+        Assert.Equal([new CodedError("C", "third")], errors["age"]);
+    }
+
+    [Fact]
+    public async Task Keyed_overload_accepts_fill_ins()
+    {
+        HttpResponseMessage res = await _client.GetAsync("/coded-errors/keyed-custom");
+
+        Assert.Equal(HttpStatusCode.Conflict, res.StatusCode);
+        ProblemDetails problem = (await res.Content.ReadFromJsonAsync<ProblemDetails>())!;
+        Assert.Equal("Keyed title", problem.Title);
+        Assert.Contains("name", ((JsonElement)problem.Extensions["errors"]!).EnumerateObject().Select(p => p.Name));
+    }
+}

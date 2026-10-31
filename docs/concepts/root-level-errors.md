@@ -58,3 +58,6 @@ for exactly how it's populated.
 `$` isn't the only key that can fail to resolve to a field this way — see
 [Model Node Accessors](model-node-accessors.md) for the more general case of a key being skipped
 because one of its path tokens can't be resolved at all.
+
+To raise a root-level error (or any other coded error) from your own controller code, see
+[Returning Coded Errors From Controllers](returning-coded-errors.md).
