@@ -5,6 +5,7 @@ items:
   id: DependencyInjection
   parent: MRX.UI.ErrorsAutoWiring
   children:
+  - MRX.UI.ErrorsAutoWiring.DependencyInjection.ErrorsAutoWiringDependencyInjectionConstants
   - MRX.UI.ErrorsAutoWiring.DependencyInjection.ErrorsAutoWiringServiceCollectionExtensions
   - MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup
   langs:
@@ -17,6 +18,12 @@ items:
   assemblies:
   - MRX.UI.ErrorsAutoWiring
 references:
+- uid: MRX.UI.ErrorsAutoWiring.DependencyInjection.ErrorsAutoWiringDependencyInjectionConstants
+  commentId: T:MRX.UI.ErrorsAutoWiring.DependencyInjection.ErrorsAutoWiringDependencyInjectionConstants
+  href: MRX.UI.ErrorsAutoWiring.DependencyInjection.ErrorsAutoWiringDependencyInjectionConstants.html
+  name: ErrorsAutoWiringDependencyInjectionConstants
+  nameWithType: ErrorsAutoWiringDependencyInjectionConstants
+  fullName: MRX.UI.ErrorsAutoWiring.DependencyInjection.ErrorsAutoWiringDependencyInjectionConstants
 - uid: MRX.UI.ErrorsAutoWiring.DependencyInjection.ErrorsAutoWiringServiceCollectionExtensions
   commentId: T:MRX.UI.ErrorsAutoWiring.DependencyInjection.ErrorsAutoWiringServiceCollectionExtensions
   href: MRX.UI.ErrorsAutoWiring.DependencyInjection.ErrorsAutoWiringServiceCollectionExtensions.html

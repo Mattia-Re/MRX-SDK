@@ -33,17 +33,6 @@ public class DefaultErrorMappingFactoryTests
 {
     // ---- Helpers ----
 
-    private static HttpResponseMessage CreateResponse(params string[]? disambiguatedHeaderValues)
-    {
-        HttpResponseMessage response = new();
-        if (disambiguatedHeaderValues != null)
-        {
-            response.Headers.TryAddWithoutValidation("X-Disambiguated", disambiguatedHeaderValues);
-        }
-
-        return response;
-    }
-
     private static EditContext CreateEditContext(object model) => new(model);
 
     // ---- Model type guard ----
@@ -56,66 +45,10 @@ public class DefaultErrorMappingFactoryTests
         DefaultErrorMappingFactory factory = new(modelVisitorMock.Object);
         EditContext editContext = CreateEditContext(new object());
         Dictionary<string, CodedError[]> errors = [];
-        HttpResponseMessage response = CreateResponse("true");
+        const bool disambiguated = true;
 
         // Act
-        Action act = () => factory.CreateErrorFieldMap(editContext, errors, response);
-
-        // Assert
-        Assert.Throws<InvalidOperationException>(act);
-    }
-
-    // ---- Header validation ----
-
-    [Fact]
-    public void CreateErrorFieldMap_Throws_WhenDisambiguatedHeaderIsMissing()
-    {
-        // Arrange
-        Mock<IModelKeyPathVisitor> modelVisitorMock = new();
-        DefaultErrorMappingFactory factory = new(modelVisitorMock.Object);
-        DataBindingSources sources = new() { Body = new BodyModel(), Query = new QueryModel() };
-        EditContext editContext = CreateEditContext(sources);
-        Dictionary<string, CodedError[]> errors = [];
-        HttpResponseMessage response = CreateResponse(disambiguatedHeaderValues: null);
-
-        // Act
-        Action act = () => factory.CreateErrorFieldMap(editContext, errors, response);
-
-        // Assert
-        Assert.Throws<InvalidOperationException>(act);
-    }
-
-    [Fact]
-    public void CreateErrorFieldMap_Throws_WhenDisambiguatedHeaderHasMultipleValues()
-    {
-        // Arrange
-        Mock<IModelKeyPathVisitor> modelVisitorMock = new();
-        DefaultErrorMappingFactory factory = new(modelVisitorMock.Object);
-        DataBindingSources sources = new() { Body = new BodyModel(), Query = new QueryModel() };
-        EditContext editContext = CreateEditContext(sources);
-        Dictionary<string, CodedError[]> errors = [];
-        HttpResponseMessage response = CreateResponse("true", "false");
-
-        // Act
-        Action act = () => factory.CreateErrorFieldMap(editContext, errors, response);
-
-        // Assert
-        Assert.Throws<InvalidOperationException>(act);
-    }
-
-    [Fact]
-    public void CreateErrorFieldMap_Throws_WhenDisambiguatedHeaderValueIsNotABoolean()
-    {
-        // Arrange
-        Mock<IModelKeyPathVisitor> modelVisitorMock = new();
-        DefaultErrorMappingFactory factory = new(modelVisitorMock.Object);
-        DataBindingSources sources = new() { Body = new BodyModel(), Query = new QueryModel() };
-        EditContext editContext = CreateEditContext(sources);
-        Dictionary<string, CodedError[]> errors = [];
-        HttpResponseMessage response = CreateResponse("maybe");
-
-        // Act
-        Action act = () => factory.CreateErrorFieldMap(editContext, errors, response);
+        Action act = () => factory.CreateErrorFieldMap(editContext, errors, disambiguated);
 
         // Assert
         Assert.Throws<InvalidOperationException>(act);
@@ -177,11 +110,11 @@ public class DefaultErrorMappingFactoryTests
             .Returns(new Dictionary<string, FieldIdentifier> { ["token"] = headerFieldId });
 
         DefaultErrorMappingFactory factory = new(modelVisitorMock.Object);
-        HttpResponseMessage response = CreateResponse("true");
+        const bool disambiguated = true;
 
         // Act
         Dictionary<FieldIdentifier, List<CodedError>> result =
-            factory.CreateErrorFieldMap(editContext, errors, response);
+            factory.CreateErrorFieldMap(editContext, errors, disambiguated);
 
         // Assert
         Assert.Equal(4, result.Count);
@@ -204,11 +137,11 @@ public class DefaultErrorMappingFactoryTests
 
         Mock<IModelKeyPathVisitor> modelVisitorMock = new();
         DefaultErrorMappingFactory factory = new(modelVisitorMock.Object);
-        HttpResponseMessage response = CreateResponse("true");
+        const bool disambiguated = true;
 
         // Act
         Dictionary<FieldIdentifier, List<CodedError>> result =
-            factory.CreateErrorFieldMap(editContext, errors, response);
+            factory.CreateErrorFieldMap(editContext, errors, disambiguated);
 
         // Assert
         Assert.Empty(result);
@@ -241,11 +174,11 @@ public class DefaultErrorMappingFactoryTests
             .Returns(new Dictionary<string, FieldIdentifier> { ["name"] = bodyFieldId });
 
         DefaultErrorMappingFactory factory = new(modelVisitorMock.Object);
-        HttpResponseMessage response = CreateResponse("true");
+        const bool disambiguated = true;
 
         // Act
         Dictionary<FieldIdentifier, List<CodedError>> result =
-            factory.CreateErrorFieldMap(editContext, errors, response);
+            factory.CreateErrorFieldMap(editContext, errors, disambiguated);
 
         // Assert
         Assert.Single(result);
@@ -272,11 +205,11 @@ public class DefaultErrorMappingFactoryTests
             .Returns(new Dictionary<string, FieldIdentifier> { ["Name"] = bodyFieldId });
 
         DefaultErrorMappingFactory factory = new(modelVisitorMock.Object);
-        HttpResponseMessage response = CreateResponse("true");
+        const bool disambiguated = true;
 
         // Act
         Dictionary<FieldIdentifier, List<CodedError>> result =
-            factory.CreateErrorFieldMap(editContext, errors, response);
+            factory.CreateErrorFieldMap(editContext, errors, disambiguated);
 
         // Assert
         Assert.Single(result);
@@ -341,11 +274,11 @@ public class DefaultErrorMappingFactoryTests
             .Returns(new Dictionary<string, FieldIdentifier> { ["token"] = headerFieldId });
 
         DefaultErrorMappingFactory factory = new(modelVisitorMock.Object);
-        HttpResponseMessage response = CreateResponse("false");
+        const bool disambiguated = false;
 
         // Act
         Dictionary<FieldIdentifier, List<CodedError>> result =
-            factory.CreateErrorFieldMap(editContext, errors, response);
+            factory.CreateErrorFieldMap(editContext, errors, disambiguated);
 
         // Assert
         Assert.Equal(4, result.Count);
@@ -371,10 +304,10 @@ public class DefaultErrorMappingFactoryTests
             .Returns(new Dictionary<string, FieldIdentifier> { ["name"] = new FieldIdentifier(bodyModel, "Name") });
 
         DefaultErrorMappingFactory factory = new(modelVisitorMock.Object);
-        HttpResponseMessage response = CreateResponse("false");
+        const bool disambiguated = false;
 
         // Act
-        factory.CreateErrorFieldMap(editContext, errors, response);
+        factory.CreateErrorFieldMap(editContext, errors, disambiguated);
 
         // Assert
         modelVisitorMock.Verify(
@@ -414,11 +347,11 @@ public class DefaultErrorMappingFactoryTests
             });
 
         DefaultErrorMappingFactory factory = new(modelVisitorMock.Object);
-        HttpResponseMessage response = CreateResponse("true");
+        const bool disambiguated = true;
 
         // Act
         Dictionary<FieldIdentifier, List<CodedError>> result =
-            factory.CreateErrorFieldMap(editContext, errors, response);
+            factory.CreateErrorFieldMap(editContext, errors, disambiguated);
 
         // Assert
         Assert.Single(result);
@@ -452,11 +385,11 @@ public class DefaultErrorMappingFactoryTests
             .Returns(new Dictionary<string, FieldIdentifier> { ["name"] = sharedFieldId });
 
         DefaultErrorMappingFactory factory = new(modelVisitorMock.Object);
-        HttpResponseMessage response = CreateResponse("true");
+        const bool disambiguated = true;
 
         // Act
         Dictionary<FieldIdentifier, List<CodedError>> result =
-            factory.CreateErrorFieldMap(editContext, errors, response);
+            factory.CreateErrorFieldMap(editContext, errors, disambiguated);
 
         // Assert
         Assert.Single(result);
@@ -495,11 +428,11 @@ public class DefaultErrorMappingFactoryTests
             });
 
         DefaultErrorMappingFactory factory = new(modelVisitorMock.Object);
-        HttpResponseMessage response = CreateResponse("true");
+        const bool disambiguated = true;
 
         // Act
         Dictionary<FieldIdentifier, List<CodedError>> result =
-            factory.CreateErrorFieldMap(editContext, errors, response);
+            factory.CreateErrorFieldMap(editContext, errors, disambiguated);
 
         // Assert
         Assert.Equal(3, result[sharedFieldId].Count);

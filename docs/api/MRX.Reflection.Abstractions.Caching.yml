@@ -1,0 +1,54 @@
+### YamlMime:ManagedReference
+items:
+- uid: MRX.Reflection.Abstractions.Caching
+  commentId: N:MRX.Reflection.Abstractions.Caching
+  id: Caching
+  parent: MRX.Reflection.Abstractions
+  children:
+  - MRX.Reflection.Abstractions.Caching.ITypeCache
+  langs:
+  - csharp
+  - vb
+  name: MRX.Reflection.Abstractions.Caching
+  nameWithType: MRX.Reflection.Abstractions.Caching
+  fullName: MRX.Reflection.Abstractions.Caching
+  type: Namespace
+  assemblies:
+  - MRX.Reflection
+references:
+- uid: MRX.Reflection.Abstractions.Caching.ITypeCache
+  commentId: T:MRX.Reflection.Abstractions.Caching.ITypeCache
+  parent: MRX.Reflection.Abstractions.Caching
+  href: MRX.Reflection.Abstractions.Caching.ITypeCache.html
+  name: ITypeCache
+  nameWithType: ITypeCache
+  fullName: MRX.Reflection.Abstractions.Caching.ITypeCache
+- uid: MRX.Reflection.Abstractions.Caching
+  commentId: N:MRX.Reflection.Abstractions.Caching
+  name: MRX.Reflection.Abstractions.Caching
+  nameWithType: MRX.Reflection.Abstractions.Caching
+  fullName: MRX.Reflection.Abstractions.Caching
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Abstractions
+    name: Abstractions
+  - name: .
+  - uid: MRX.Reflection.Abstractions.Caching
+    name: Caching
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Abstractions
+    name: Abstractions
+  - name: .
+  - uid: MRX.Reflection.Abstractions.Caching
+    name: Caching

@@ -1,0 +1,148 @@
+### YamlMime:ManagedReference
+items:
+- uid: MRX.Reflection
+  commentId: N:MRX.Reflection
+  id: Reflection
+  parent: MRX
+  children:
+  - MRX.Reflection.Abstractions
+  - MRX.Reflection.Attributes
+  - MRX.Reflection.Caching
+  - MRX.Reflection.DependencyInjection
+  - MRX.Reflection.InvalidOperationExceptionExtensions
+  - MRX.Reflection.NullableExtensions
+  - MRX.Reflection.PropertyGetterException
+  - MRX.Reflection.TypeScanner
+  - MRX.Reflection.TypeScannerFactory
+  langs:
+  - csharp
+  - vb
+  name: MRX.Reflection
+  nameWithType: MRX.Reflection
+  fullName: MRX.Reflection
+  type: Namespace
+  assemblies:
+  - MRX.Reflection
+references:
+- uid: MRX.Reflection.Abstractions
+  commentId: N:MRX.Reflection.Abstractions
+  name: MRX.Reflection.Abstractions
+  nameWithType: MRX.Reflection.Abstractions
+  fullName: MRX.Reflection.Abstractions
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Abstractions
+    name: Abstractions
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Abstractions
+    name: Abstractions
+- uid: MRX.Reflection.Attributes
+  commentId: N:MRX.Reflection.Attributes
+  name: MRX.Reflection.Attributes
+  nameWithType: MRX.Reflection.Attributes
+  fullName: MRX.Reflection.Attributes
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Attributes
+    name: Attributes
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Attributes
+    name: Attributes
+- uid: MRX.Reflection.Caching
+  commentId: N:MRX.Reflection.Caching
+  name: MRX.Reflection.Caching
+  nameWithType: MRX.Reflection.Caching
+  fullName: MRX.Reflection.Caching
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Caching
+    name: Caching
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Caching
+    name: Caching
+- uid: MRX.Reflection.DependencyInjection
+  commentId: N:MRX.Reflection.DependencyInjection
+  name: MRX.Reflection.DependencyInjection
+  nameWithType: MRX.Reflection.DependencyInjection
+  fullName: MRX.Reflection.DependencyInjection
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.DependencyInjection
+    name: DependencyInjection
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.DependencyInjection
+    name: DependencyInjection
+- uid: MRX.Reflection.InvalidOperationExceptionExtensions
+  commentId: T:MRX.Reflection.InvalidOperationExceptionExtensions
+  href: MRX.Reflection.InvalidOperationExceptionExtensions.html
+  name: InvalidOperationExceptionExtensions
+  nameWithType: InvalidOperationExceptionExtensions
+  fullName: MRX.Reflection.InvalidOperationExceptionExtensions
+- uid: MRX.Reflection.NullableExtensions
+  commentId: T:MRX.Reflection.NullableExtensions
+  href: MRX.Reflection.NullableExtensions.html
+  name: NullableExtensions
+  nameWithType: NullableExtensions
+  fullName: MRX.Reflection.NullableExtensions
+- uid: MRX.Reflection.PropertyGetterException
+  commentId: T:MRX.Reflection.PropertyGetterException
+  href: MRX.Reflection.PropertyGetterException.html
+  name: PropertyGetterException
+  nameWithType: PropertyGetterException
+  fullName: MRX.Reflection.PropertyGetterException
+- uid: MRX.Reflection.TypeScanner
+  commentId: T:MRX.Reflection.TypeScanner
+  href: MRX.Reflection.TypeScanner.html
+  name: TypeScanner
+  nameWithType: TypeScanner
+  fullName: MRX.Reflection.TypeScanner
+- uid: MRX.Reflection.TypeScannerFactory
+  commentId: T:MRX.Reflection.TypeScannerFactory
+  href: MRX.Reflection.TypeScannerFactory.html
+  name: TypeScannerFactory
+  nameWithType: TypeScannerFactory
+  fullName: MRX.Reflection.TypeScannerFactory

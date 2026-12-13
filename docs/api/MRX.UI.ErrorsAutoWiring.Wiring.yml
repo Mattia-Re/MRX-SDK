@@ -6,6 +6,8 @@ items:
   parent: MRX.UI.ErrorsAutoWiring
   children:
   - MRX.UI.ErrorsAutoWiring.Wiring.DefaultErrorMappingFactory
+  - MRX.UI.ErrorsAutoWiring.Wiring.IdentityCodeAttribute
+  - MRX.UI.ErrorsAutoWiring.Wiring.IdentityErrorsMappingFactory
   langs:
   - csharp
   - vb
@@ -22,3 +24,15 @@ references:
   name: DefaultErrorMappingFactory
   nameWithType: DefaultErrorMappingFactory
   fullName: MRX.UI.ErrorsAutoWiring.Wiring.DefaultErrorMappingFactory
+- uid: MRX.UI.ErrorsAutoWiring.Wiring.IdentityCodeAttribute
+  commentId: T:MRX.UI.ErrorsAutoWiring.Wiring.IdentityCodeAttribute
+  href: MRX.UI.ErrorsAutoWiring.Wiring.IdentityCodeAttribute.html
+  name: IdentityCodeAttribute
+  nameWithType: IdentityCodeAttribute
+  fullName: MRX.UI.ErrorsAutoWiring.Wiring.IdentityCodeAttribute
+- uid: MRX.UI.ErrorsAutoWiring.Wiring.IdentityErrorsMappingFactory
+  commentId: T:MRX.UI.ErrorsAutoWiring.Wiring.IdentityErrorsMappingFactory
+  href: MRX.UI.ErrorsAutoWiring.Wiring.IdentityErrorsMappingFactory.html
+  name: IdentityErrorsMappingFactory
+  nameWithType: IdentityErrorsMappingFactory
+  fullName: MRX.UI.ErrorsAutoWiring.Wiring.IdentityErrorsMappingFactory

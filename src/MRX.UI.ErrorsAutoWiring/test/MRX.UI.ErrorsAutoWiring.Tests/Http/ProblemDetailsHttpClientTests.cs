@@ -6,7 +6,11 @@ using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.Extensions.Options;
 using Moq;
 using Moq.Protected;
+using MRX.Core.Common.Errors;
 using MRX.Core.Common.ModelBinding;
+using MRX.Reflection;
+using MRX.Reflection.Attributes;
+using MRX.Reflection.Caching;
 using MRX.Core.TestHost.Controllers;
 using MRX.Json.Abstractions;
 using MRX.Json.Path;
@@ -70,8 +74,81 @@ public class ProblemDetailsHttpClientTests
         Assert.Equal(2, messages.Count());
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("true", "false")]
+    [InlineData("maybe")]
+    public async Task SendContextAwareAsync_Throws_WhenDisambiguatedHeaderIsMissingOrInvalid(params string[]? headerValues)
+    {
+        // Arrange
+        var problem = new
+        {
+            type = "about:blank",
+            status = 400,
+            title = "Validation failed",
+            errors = new Dictionary<string, CodedError[]>
+            {
+                { "$", [new CodedError("InvalidValue", "Resource is immutable")] }
+            }
+        };
+
+        ProblemDetailsHttpClient client = CreateSut(problem, true, headerValues: headerValues ?? []);
+        EditContext editContext = new(new DataBindingSources());
+        HttpRequestMessage req = new(HttpMethod.Post, "/no-disambiguate");
+
+        // Act
+        Func<Task> act = () => client.SendContextAwareAsync(editContext, req, CancellationToken.None);
+
+        // Assert
+        await Assert.ThrowsAsync<InvalidOperationException>(act);
+    }
+
+    [Fact]
+    public async Task SendContextAwareAsync_MapsIdentityErrors_WithoutDisambiguatedHeader()
+    {
+        // Arrange
+        var problem = new
+        {
+            type = ErrorTypes.IdentityErrors,
+            status = 400,
+            title = "Bad request",
+            errors = new Dictionary<string, CodedError[]>
+            {
+                {
+                    "$",
+                    [
+                        new CodedError("DuplicateEmail", "The email is duplicate."),
+                        new CodedError("ConcurrencyFailure", "The user was modified.")
+                    ]
+                }
+            }
+        };
+
+        ProblemDetailsHttpClient client = CreateSut(problem, false, headerValues: []);
+        IdentityModel model = new() { Email = "duplicate@example.com" };
+        DataBindingSources sources = new() { Body = model };
+        EditContext editContext = new(sources);
+        HttpRequestMessage req = new(HttpMethod.Post, "/identity-errors");
+
+        // Act
+        await client.SendContextAwareAsync(editContext, req, CancellationToken.None);
+
+        // Assert
+        Assert.Equal(["The email is duplicate."],
+            editContext.GetValidationMessages(FieldIdentifier.Create(() => model.Email)));
+        Assert.Equal(["The user was modified."],
+            editContext.GetValidationMessages(FieldIdentifier.Create(() => sources.RootError)));
+    }
+
+    [Scanned]
+    private class IdentityModel
+    {
+        [Scanned, IdentityCode("DuplicateEmail")]
+        public string Email { get; set; } = string.Empty;
+    }
+
     private static ProblemDetailsHttpClient CreateSut(object? body, bool disambiguated,
-        string contentType = "application/problem+json")
+        string contentType = "application/problem+json", string[]? headerValues = null)
     {
         Mock<HttpMessageHandler> mockHandler = new();
         mockHandler
@@ -92,7 +169,10 @@ public class ProblemDetailsHttpClientTests
                         contentType);
                 }
 
-                res.Headers.Add("X-Disambiguated", disambiguated.ToString());
+                if (headerValues == null)
+                    res.Headers.Add("X-Disambiguated", disambiguated.ToString());
+                else if (headerValues.Length > 0)
+                    res.Headers.TryAddWithoutValidation("X-Disambiguated", headerValues);
 
                 return res;
             });
@@ -111,8 +191,10 @@ public class ProblemDetailsHttpClientTests
         ]);
         IModelKeyPathVisitor modelVisitor = new ModelKeyPathVisitor(walkerFactory, accessorProvider);
         IErrorMappingFactory errorMappingFactory = new DefaultErrorMappingFactory(modelVisitor);
+        IErrorMappingFactory identityErrorMappingFactory =
+            new IdentityErrorsMappingFactory(new TypeScannerFactory(new TypeCache()));
 
-        new ProblemDetailsHttpClientOptionsSetup(errorMappingFactory).Configure(options);
+        new ProblemDetailsHttpClientOptionsSetup(errorMappingFactory, identityErrorMappingFactory).Configure(options);
 
         return new ProblemDetailsHttpClient(httpClient, Options.Create(options));
     }

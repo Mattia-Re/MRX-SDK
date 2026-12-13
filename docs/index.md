@@ -25,14 +25,16 @@ clients that want to:
   pair — under a stable `errors` extension on the `ProblemDetails` response. See
   [Disambiguation](concepts/disambiguation.md) for how it resolves colliding keys across binding
   sources.
-- **`MRX.Core.Common`** holds the types shared between server and client (`CodedError`, well-known
-  feature names), with no dependency on the ASP.NET Core shared framework, so it can be referenced
+- **`MRX.Core.Common`** holds the types shared between server and client (`CodedError`, the problem
+  types, well-known feature names), with no dependency on the ASP.NET Core shared framework, so it can be referenced
   from Blazor WebAssembly projects too.
 - **`MRX.UI.ErrorsAutoWiring`** is the client-side counterpart: it reads the `errors` extension off
   an HTTP response and, using [`MRX.Json`](https://github.com/Mattia-Re/MRX-SDK) and
   [`MRX.Json.Reflection`](https://github.com/Mattia-Re/MRX-SDK) to walk each JSON path back onto
   your bound request models, populates a Blazor `EditContext`'s validation messages automatically —
   no manual mapping between error keys and form fields.
+- **`MRX.Reflection`** finds the properties opted in on an object graph, with a cached lookup per
+  type. See [Type Scanning](concepts/type-scanning.md).
 - **`MRX.FeatureDiscovery`** lets a client ask, for a given route and HTTP method, which MRX
   features (such as disambiguation) are active on that endpoint, so clients don't have to guess or
   hardcode assumptions about server behavior.

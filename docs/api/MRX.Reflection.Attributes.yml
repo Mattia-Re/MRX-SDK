@@ -1,0 +1,48 @@
+### YamlMime:ManagedReference
+items:
+- uid: MRX.Reflection.Attributes
+  commentId: N:MRX.Reflection.Attributes
+  id: Attributes
+  parent: MRX.Reflection
+  children:
+  - MRX.Reflection.Attributes.ScannedAttribute
+  langs:
+  - csharp
+  - vb
+  name: MRX.Reflection.Attributes
+  nameWithType: MRX.Reflection.Attributes
+  fullName: MRX.Reflection.Attributes
+  type: Namespace
+  assemblies:
+  - MRX.Reflection
+references:
+- uid: MRX.Reflection.Attributes.ScannedAttribute
+  commentId: T:MRX.Reflection.Attributes.ScannedAttribute
+  parent: MRX.Reflection.Attributes
+  href: MRX.Reflection.Attributes.ScannedAttribute.html
+  name: ScannedAttribute
+  nameWithType: ScannedAttribute
+  fullName: MRX.Reflection.Attributes.ScannedAttribute
+- uid: MRX.Reflection.Attributes
+  commentId: N:MRX.Reflection.Attributes
+  name: MRX.Reflection.Attributes
+  nameWithType: MRX.Reflection.Attributes
+  fullName: MRX.Reflection.Attributes
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Attributes
+    name: Attributes
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Attributes
+    name: Attributes

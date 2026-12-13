@@ -26,7 +26,7 @@ items:
   summary: A delegate that maps coded errors from an HTTP response onto the fields of an <xref href="Microsoft.AspNetCore.Components.Forms.EditContext" data-throw-if-not-resolved="false"></xref>'s model.
   example: []
   syntax:
-    content: public delegate Dictionary<FieldIdentifier, List<CodedError>> ProblemDetailsHttpClientOptions.ErrorMappingFactoryHandler(EditContext editContext, Dictionary<string, CodedError[]> errors, HttpResponseMessage response)
+    content: public delegate Dictionary<FieldIdentifier, List<CodedError>> ProblemDetailsHttpClientOptions.ErrorMappingFactoryHandler(EditContext editContext, Dictionary<string, CodedError[]> errors, bool disambiguated)
     parameters:
     - id: editContext
       type: Microsoft.AspNetCore.Components.Forms.EditContext
@@ -34,13 +34,13 @@ items:
     - id: errors
       type: System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]}
       description: The coded errors, keyed by the server-provided error key.
-    - id: response
-      type: System.Net.Http.HttpResponseMessage
-      description: The HTTP response the errors were extracted from.
+    - id: disambiguated
+      type: System.Boolean
+      description: Whether the error keys are prefixed with their binding source name.
     return:
       type: System.Collections.Generic.Dictionary{Microsoft.AspNetCore.Components.Forms.FieldIdentifier,System.Collections.Generic.List{MRX.Core.Common.ModelBinding.CodedError}}
       description: A dictionary linking each resolved field identifier to the list of errors that apply to it.
-    content.vb: Public Delegate Function ProblemDetailsHttpClientOptions.ErrorMappingFactoryHandler(editContext As EditContext, errors As Dictionary(Of String, CodedError()), response As HttpResponseMessage) As Dictionary(Of FieldIdentifier, List(Of CodedError))
+    content.vb: Public Delegate Function ProblemDetailsHttpClientOptions.ErrorMappingFactoryHandler(editContext As EditContext, errors As Dictionary(Of String, CodedError()), disambiguated As Boolean) As Dictionary(Of FieldIdentifier, List(Of CodedError))
 references:
 - uid: Microsoft.AspNetCore.Components.Forms.EditContext
   commentId: T:Microsoft.AspNetCore.Components.Forms.EditContext
@@ -128,14 +128,17 @@ references:
   - name: (
   - name: )
   - name: )
-- uid: System.Net.Http.HttpResponseMessage
-  commentId: T:System.Net.Http.HttpResponseMessage
-  parent: System.Net.Http
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
   isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.net.http.httpresponsemessage
-  name: HttpResponseMessage
-  nameWithType: HttpResponseMessage
-  fullName: System.Net.Http.HttpResponseMessage
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
 - uid: System.Collections.Generic.Dictionary{Microsoft.AspNetCore.Components.Forms.FieldIdentifier,System.Collections.Generic.List{MRX.Core.Common.ModelBinding.CodedError}}
   commentId: T:System.Collections.Generic.Dictionary{Microsoft.AspNetCore.Components.Forms.FieldIdentifier,System.Collections.Generic.List{MRX.Core.Common.ModelBinding.CodedError}}
   parent: System.Collections.Generic
@@ -313,40 +316,10 @@ references:
     name: Generic
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.collections.generic
-- uid: System.Net.Http
-  commentId: N:System.Net.Http
+- uid: System
+  commentId: N:System
   isExternal: true
   href: https://learn.microsoft.com/dotnet/api/system
-  name: System.Net.Http
-  nameWithType: System.Net.Http
-  fullName: System.Net.Http
-  spec.csharp:
-  - uid: System
-    name: System
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system
-  - name: .
-  - uid: System.Net
-    name: Net
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.net
-  - name: .
-  - uid: System.Net.Http
-    name: Http
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.net.http
-  spec.vb:
-  - uid: System
-    name: System
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system
-  - name: .
-  - uid: System.Net
-    name: Net
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.net
-  - name: .
-  - uid: System.Net.Http
-    name: Http
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.net.http
+  name: System
+  nameWithType: System
+  fullName: System

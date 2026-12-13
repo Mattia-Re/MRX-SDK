@@ -1,0 +1,291 @@
+### YamlMime:ManagedReference
+items:
+- uid: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder
+  commentId: T:MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder
+  id: IExecutionPipelineRecorder
+  parent: MRX.Core.Routing.Abstractions
+  children:
+  - MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.IsTooDeep
+  - MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.ReExecute(Microsoft.AspNetCore.Http.HttpContext)
+  - MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.RecordPipeline(Microsoft.AspNetCore.Http.RequestDelegate)
+  langs:
+  - csharp
+  - vb
+  name: IExecutionPipelineRecorder
+  nameWithType: IExecutionPipelineRecorder
+  fullName: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder
+  type: Interface
+  source:
+    remote:
+      path: src/MRX.Core/src/Routing/Abstractions/IExecutionPipelineRecorder.cs
+      branch: main
+      repo: https://github.com/Mattia-Re/MRX-SDK.git
+    id: IExecutionPipelineRecorder
+    path: ../src/MRX.Core/src/Routing/Abstractions/IExecutionPipelineRecorder.cs
+    startLine: 4
+  assemblies:
+  - MRX.Core
+  namespace: MRX.Core.Routing.Abstractions
+  syntax:
+    content: public interface IExecutionPipelineRecorder
+    content.vb: Public Interface IExecutionPipelineRecorder
+- uid: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.RecordPipeline(Microsoft.AspNetCore.Http.RequestDelegate)
+  commentId: M:MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.RecordPipeline(Microsoft.AspNetCore.Http.RequestDelegate)
+  id: RecordPipeline(Microsoft.AspNetCore.Http.RequestDelegate)
+  parent: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder
+  langs:
+  - csharp
+  - vb
+  name: RecordPipeline(RequestDelegate)
+  nameWithType: IExecutionPipelineRecorder.RecordPipeline(RequestDelegate)
+  fullName: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.RecordPipeline(Microsoft.AspNetCore.Http.RequestDelegate)
+  type: Method
+  source:
+    remote:
+      path: src/MRX.Core/src/Routing/Abstractions/IExecutionPipelineRecorder.cs
+      branch: main
+      repo: https://github.com/Mattia-Re/MRX-SDK.git
+    id: RecordPipeline
+    path: ../src/MRX.Core/src/Routing/Abstractions/IExecutionPipelineRecorder.cs
+    startLine: 10
+  assemblies:
+  - MRX.Core
+  namespace: MRX.Core.Routing.Abstractions
+  summary: Sets the recorded pipeline to the value of <code class="paramref">pipeline</code>.
+  example: []
+  syntax:
+    content: void RecordPipeline(RequestDelegate pipeline)
+    parameters:
+    - id: pipeline
+      type: Microsoft.AspNetCore.Http.RequestDelegate
+      description: ''
+    content.vb: Sub RecordPipeline(pipeline As RequestDelegate)
+  overload: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.RecordPipeline*
+- uid: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.IsTooDeep
+  commentId: M:MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.IsTooDeep
+  id: IsTooDeep
+  parent: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder
+  langs:
+  - csharp
+  - vb
+  name: IsTooDeep()
+  nameWithType: IExecutionPipelineRecorder.IsTooDeep()
+  fullName: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.IsTooDeep()
+  type: Method
+  source:
+    remote:
+      path: src/MRX.Core/src/Routing/Abstractions/IExecutionPipelineRecorder.cs
+      branch: main
+      repo: https://github.com/Mattia-Re/MRX-SDK.git
+    id: IsTooDeep
+    path: ../src/MRX.Core/src/Routing/Abstractions/IExecutionPipelineRecorder.cs
+    startLine: 15
+  assemblies:
+  - MRX.Core
+  namespace: MRX.Core.Routing.Abstractions
+  summary: Returns whether the request has been rewritten too many times.
+  example: []
+  syntax:
+    content: bool IsTooDeep()
+    return:
+      type: System.Boolean
+    content.vb: Function IsTooDeep() As Boolean
+  overload: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.IsTooDeep*
+- uid: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.ReExecute(Microsoft.AspNetCore.Http.HttpContext)
+  commentId: M:MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.ReExecute(Microsoft.AspNetCore.Http.HttpContext)
+  id: ReExecute(Microsoft.AspNetCore.Http.HttpContext)
+  parent: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder
+  langs:
+  - csharp
+  - vb
+  name: ReExecute(HttpContext)
+  nameWithType: IExecutionPipelineRecorder.ReExecute(HttpContext)
+  fullName: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.ReExecute(Microsoft.AspNetCore.Http.HttpContext)
+  type: Method
+  source:
+    remote:
+      path: src/MRX.Core/src/Routing/Abstractions/IExecutionPipelineRecorder.cs
+      branch: main
+      repo: https://github.com/Mattia-Re/MRX-SDK.git
+    id: ReExecute
+    path: ../src/MRX.Core/src/Routing/Abstractions/IExecutionPipelineRecorder.cs
+    startLine: 21
+  assemblies:
+  - MRX.Core
+  namespace: MRX.Core.Routing.Abstractions
+  summary: Executes the recorded pipeline with the supplied <code class="paramref">context</code>.
+  example: []
+  syntax:
+    content: Task ReExecute(HttpContext context)
+    parameters:
+    - id: context
+      type: Microsoft.AspNetCore.Http.HttpContext
+      description: The context to use in the new pipeline execution.
+    return:
+      type: System.Threading.Tasks.Task
+    content.vb: Function ReExecute(context As HttpContext) As Task
+  overload: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.ReExecute*
+references:
+- uid: MRX.Core.Routing.Abstractions
+  commentId: N:MRX.Core.Routing.Abstractions
+  name: MRX.Core.Routing.Abstractions
+  nameWithType: MRX.Core.Routing.Abstractions
+  fullName: MRX.Core.Routing.Abstractions
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Core
+    name: Core
+  - name: .
+  - uid: MRX.Core.Routing
+    name: Routing
+  - name: .
+  - uid: MRX.Core.Routing.Abstractions
+    name: Abstractions
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Core
+    name: Core
+  - name: .
+  - uid: MRX.Core.Routing
+    name: Routing
+  - name: .
+  - uid: MRX.Core.Routing.Abstractions
+    name: Abstractions
+- uid: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.RecordPipeline*
+  commentId: Overload:MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.RecordPipeline
+  href: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.html#MRX_Core_Routing_Abstractions_IExecutionPipelineRecorder_RecordPipeline_Microsoft_AspNetCore_Http_RequestDelegate_
+  name: RecordPipeline
+  nameWithType: IExecutionPipelineRecorder.RecordPipeline
+  fullName: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.RecordPipeline
+- uid: Microsoft.AspNetCore.Http.RequestDelegate
+  commentId: T:Microsoft.AspNetCore.Http.RequestDelegate
+  parent: Microsoft.AspNetCore.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.http.requestdelegate
+  name: RequestDelegate
+  nameWithType: RequestDelegate
+  fullName: Microsoft.AspNetCore.Http.RequestDelegate
+- uid: Microsoft.AspNetCore.Http
+  commentId: N:Microsoft.AspNetCore.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.AspNetCore.Http
+  nameWithType: Microsoft.AspNetCore.Http
+  fullName: Microsoft.AspNetCore.Http
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.AspNetCore
+    name: AspNetCore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
+  - name: .
+  - uid: Microsoft.AspNetCore.Http
+    name: Http
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.http
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.AspNetCore
+    name: AspNetCore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
+  - name: .
+  - uid: Microsoft.AspNetCore.Http
+    name: Http
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.http
+- uid: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.IsTooDeep*
+  commentId: Overload:MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.IsTooDeep
+  href: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.html#MRX_Core_Routing_Abstractions_IExecutionPipelineRecorder_IsTooDeep
+  name: IsTooDeep
+  nameWithType: IExecutionPipelineRecorder.IsTooDeep
+  fullName: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.IsTooDeep
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.ReExecute*
+  commentId: Overload:MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.ReExecute
+  href: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.html#MRX_Core_Routing_Abstractions_IExecutionPipelineRecorder_ReExecute_Microsoft_AspNetCore_Http_HttpContext_
+  name: ReExecute
+  nameWithType: IExecutionPipelineRecorder.ReExecute
+  fullName: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.ReExecute
+- uid: Microsoft.AspNetCore.Http.HttpContext
+  commentId: T:Microsoft.AspNetCore.Http.HttpContext
+  parent: Microsoft.AspNetCore.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.http.httpcontext
+  name: HttpContext
+  nameWithType: HttpContext
+  fullName: Microsoft.AspNetCore.Http.HttpContext
+- uid: System.Threading.Tasks.Task
+  commentId: T:System.Threading.Tasks.Task
+  parent: System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task
+  name: Task
+  nameWithType: Task
+  fullName: System.Threading.Tasks.Task
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks

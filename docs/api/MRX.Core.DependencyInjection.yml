@@ -1,0 +1,24 @@
+### YamlMime:ManagedReference
+items:
+- uid: MRX.Core.DependencyInjection
+  commentId: N:MRX.Core.DependencyInjection
+  id: DependencyInjection
+  parent: MRX.Core
+  children:
+  - MRX.Core.DependencyInjection.ServiceCollectionExtensions
+  langs:
+  - csharp
+  - vb
+  name: MRX.Core.DependencyInjection
+  nameWithType: MRX.Core.DependencyInjection
+  fullName: MRX.Core.DependencyInjection
+  type: Namespace
+  assemblies:
+  - MRX.Core
+references:
+- uid: MRX.Core.DependencyInjection.ServiceCollectionExtensions
+  commentId: T:MRX.Core.DependencyInjection.ServiceCollectionExtensions
+  href: MRX.Core.DependencyInjection.ServiceCollectionExtensions.html
+  name: ServiceCollectionExtensions
+  nameWithType: ServiceCollectionExtensions
+  fullName: MRX.Core.DependencyInjection.ServiceCollectionExtensions

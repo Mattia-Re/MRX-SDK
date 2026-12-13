@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.Extensions.Options;
+using MRX.Core.Common.Errors;
 using MRX.Core.Common.ModelBinding;
 using MRX.UI.ErrorsAutoWiring.Http.Interop;
 
@@ -47,18 +48,19 @@ public class ProblemDetailsHttpClient(HttpClient httpClient, IOptions<ProblemDet
         {
             ValidationMessageStore msgStore = new(editContext);
 
+            // Identity errors are all sent under the root key, so their factory decides which of them are root errors
+            bool isIdentityProblem = problem.Type == ErrorTypes.IdentityErrors;
+
             // Add root ($) errors if any
-            if (problem.Errors.TryGetValue("$", out CodedError[]? errors))
-            {
+            if (!isIdentityProblem && problem.Errors.TryGetValue("$", out CodedError[]? errors))
                 foreach (CodedError err in errors)
-                {
                     msgStore.Add(FieldIdentifier.Create(() => sources.RootError), err.Description);
-                }
-            }
 
             // Map the error keys to field identifiers and then add their errors
-            Dictionary<FieldIdentifier, List<CodedError>> errorMap =
-                _options.ErrorMappingFactory(editContext, problem.Errors, res);
+            // The root key is never disambiguated, so identity error responses don't carry the X-Disambiguated header
+            Dictionary<FieldIdentifier, List<CodedError>> errorMap = isIdentityProblem
+                ? _options.IdentityErrorMappingFactory(editContext, problem.Errors, false)
+                : _options.ErrorMappingFactory(editContext, problem.Errors, GetDisambiguatedHeaderValueOrThrow(res));
             foreach ((FieldIdentifier fi, List<CodedError> fieldErrors) in errorMap)
             {
                 msgStore.Add(fi, fieldErrors.Select(e => e.Description));
@@ -83,6 +85,25 @@ public class ProblemDetailsHttpClient(HttpClient httpClient, IOptions<ProblemDet
         {
             editContext.NotifyValidationStateChanged();
         }
+    }
+
+    /// <summary>
+    /// Reads and parses the "X-Disambiguated" header from <paramref name="response"/>.
+    /// </summary>
+    /// <param name="response">The HTTP response to read the header from.</param>
+    /// <returns>The parsed boolean value of the header.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when the header is missing or does not hold a single boolean value.</exception>
+    private static bool GetDisambiguatedHeaderValueOrThrow(HttpResponseMessage response)
+    {
+        if (response.Headers.TryGetValues("X-Disambiguated", out IEnumerable<string>? valuesEnumerable))
+        {
+            string[] values = [.. valuesEnumerable];
+            if (values.Length == 1 && bool.TryParse(values[0], out bool disambiguated))
+                return disambiguated;
+        }
+
+        throw new InvalidOperationException(
+            $"{nameof(ProblemDetailsHttpClient)} requires the X-Disambiguated header to be set in HTTP responses and hold a single boolean value");
     }
 
     /// <summary>

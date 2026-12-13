@@ -73,5 +73,8 @@ HttpResponseMessage response = await problemDetailsHttpClient.SendContextAwareAs
 `myRequestBody` or `myRequestQuery` — no manual key-to-field mapping required, and no changes
 needed in your Razor markup: `<ValidationMessage For="..."/>` keeps working as-is.
 
+To return ASP.NET Core Identity errors and place them on form fields, see
+[Identity Errors](concepts/identity-errors.md).
+
 Continue to [Concepts](concepts/disambiguation.md) for a deeper look at how error keys are
 resolved.

@@ -4,6 +4,7 @@ items:
   id: Common
   parent: MRX.Core
   children:
+  - MRX.Core.Common.Errors
   - MRX.Core.Common.Features
   - MRX.Core.Common.ModelBinding
   langs:
@@ -12,6 +13,35 @@ items:
   name: MRX.Core.Common
   type: Namespace
 references:
+- uid: MRX.Core.Common.Errors
+  commentId: N:MRX.Core.Common.Errors
+  name: MRX.Core.Common.Errors
+  nameWithType: MRX.Core.Common.Errors
+  fullName: MRX.Core.Common.Errors
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Core
+    name: Core
+  - name: .
+  - uid: MRX.Core.Common
+    name: Common
+  - name: .
+  - uid: MRX.Core.Common.Errors
+    name: Errors
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Core
+    name: Core
+  - name: .
+  - uid: MRX.Core.Common
+    name: Common
+  - name: .
+  - uid: MRX.Core.Common.Errors
+    name: Errors
 - uid: MRX.Core.Common.Features
   commentId: N:MRX.Core.Common.Features
   name: MRX.Core.Common.Features

@@ -38,7 +38,7 @@ discovered ahead of time as well.
 ## No Razor markup changes required
 
 Disambiguation is entirely a server-side key-formatting concern. On the client,
-[`MRX.UI.ErrorsAutoWiring`](xref:MRX.UI.ErrorsAutoWiring.Wiring.DefaultErrorMappingFactory) reads
+[`MRX.UI.ErrorsAutoWiring`](xref:MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClient) reads
 the `X-Disambiguated` header itself: when it's `true`, it splits each error key on its first `.` to
 recover the binding source and the remaining path, resolves that path against the matching
 [`DataBindingSources`](xref:MRX.UI.ErrorsAutoWiring.Http.DataBindingSources) member (`Body` or

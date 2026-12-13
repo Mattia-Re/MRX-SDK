@@ -6,6 +6,7 @@ items:
   parent: MRX.UI.ErrorsAutoWiring.Http
   children:
   - MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.ErrorMappingFactory
+  - MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory
   langs:
   - csharp
   - vb
@@ -70,6 +71,44 @@ items:
       type: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.ErrorMappingFactoryHandler
     content.vb: Public Property ErrorMappingFactory As ProblemDetailsHttpClientOptions.ErrorMappingFactoryHandler
   overload: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.ErrorMappingFactory*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: Thrown when set to <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.
+- uid: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory
+  commentId: P:MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory
+  id: IdentityErrorMappingFactory
+  parent: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions
+  langs:
+  - csharp
+  - vb
+  name: IdentityErrorMappingFactory
+  nameWithType: ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory
+  fullName: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory
+  type: Property
+  source:
+    remote:
+      path: src/MRX.UI.ErrorsAutoWiring/src/Http/ProblemDetailsHttpClientOptions.cs
+      branch: main
+      repo: https://github.com/Mattia-Re/MRX-SDK.git
+    id: IdentityErrorMappingFactory
+    path: ../src/MRX.UI.ErrorsAutoWiring/src/Http/ProblemDetailsHttpClientOptions.cs
+    startLine: 36
+  assemblies:
+  - MRX.UI.ErrorsAutoWiring
+  namespace: MRX.UI.ErrorsAutoWiring.Http
+  summary: >-
+    The factory delegate used to map the errors of an identity errors response onto model fields. Cannot be set to
+
+    <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.
+  example: []
+  syntax:
+    content: public ProblemDetailsHttpClientOptions.ErrorMappingFactoryHandler IdentityErrorMappingFactory { get; set; }
+    parameters: []
+    return:
+      type: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.ErrorMappingFactoryHandler
+    content.vb: Public Property IdentityErrorMappingFactory As ProblemDetailsHttpClientOptions.ErrorMappingFactoryHandler
+  overload: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory*
   exceptions:
   - type: System.ArgumentNullException
     commentId: T:System.ArgumentNullException
@@ -383,3 +422,9 @@ references:
   - uid: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.ErrorMappingFactoryHandler
     name: ErrorMappingFactoryHandler
     href: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.ErrorMappingFactoryHandler.html
+- uid: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory*
+  commentId: Overload:MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory
+  href: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.html#MRX_UI_ErrorsAutoWiring_Http_ProblemDetailsHttpClientOptions_IdentityErrorMappingFactory
+  name: IdentityErrorMappingFactory
+  nameWithType: ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory
+  fullName: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory

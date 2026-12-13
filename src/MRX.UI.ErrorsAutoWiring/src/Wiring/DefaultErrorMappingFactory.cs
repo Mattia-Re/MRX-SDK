@@ -7,7 +7,7 @@ namespace MRX.UI.ErrorsAutoWiring.Wiring;
 
 /// <summary>
 /// Default <see cref="IErrorMappingFactory"/> implementation, which maps coded errors onto model fields using
-/// the "X-Disambiguated" response header to determine whether error keys are prefixed with their binding source.
+/// whether the error keys are prefixed with their binding source.
 /// </summary>
 /// <param name="modelVisitor">The visitor used to resolve key paths against binding source models.</param>
 public class DefaultErrorMappingFactory(IModelKeyPathVisitor modelVisitor) : IErrorMappingFactory
@@ -17,17 +17,15 @@ public class DefaultErrorMappingFactory(IModelKeyPathVisitor modelVisitor) : IEr
     /// </summary>
     /// <param name="editContext">The edit context whose model must be a <see cref="DataBindingSources"/> instance.</param>
     /// <param name="errors">The coded errors, keyed by the server-provided error key.</param>
-    /// <param name="response">The HTTP response the errors were extracted from; must include a valid "X-Disambiguated" header.</param>
+    /// <param name="disambiguated">Whether the error keys are prefixed with their binding source name.</param>
     /// <returns>A dictionary linking each resolved field identifier to the list of errors that apply to it.</returns>
-    /// <exception cref="InvalidOperationException">Thrown when <paramref name="editContext"/>'s model is not a <see cref="DataBindingSources"/>, or the "X-Disambiguated" header is missing or invalid.</exception>
+    /// <exception cref="InvalidOperationException">Thrown when <paramref name="editContext"/>'s model is not a <see cref="DataBindingSources"/>.</exception>
     public Dictionary<FieldIdentifier, List<CodedError>> CreateErrorFieldMap(EditContext editContext,
-        Dictionary<string, CodedError[]> errors, HttpResponseMessage response)
+        Dictionary<string, CodedError[]> errors, bool disambiguated)
     {
         if (editContext.Model is not DataBindingSources sources)
             throw new InvalidOperationException(
                 $"{nameof(DefaultErrorMappingFactory)} cannot run on an EditContext whose Model is not {typeof(DataBindingSources).FullName}");
-
-        bool disambiguated = GetDisambiguatedHeaderValueOrThrow(response);
 
         Dictionary<FieldIdentifier, List<CodedError>> map = [];
 
@@ -68,30 +66,6 @@ public class DefaultErrorMappingFactory(IModelKeyPathVisitor modelVisitor) : IEr
         }
 
         return map;
-    }
-
-    /// <summary>
-    /// Reads and parses the "X-Disambiguated" header from <paramref name="response"/>.
-    /// </summary>
-    /// <param name="response">The HTTP response to read the header from.</param>
-    /// <returns>The parsed boolean value of the header.</returns>
-    /// <exception cref="InvalidOperationException">Thrown when the header is missing or does not hold a single boolean value.</exception>
-    private bool GetDisambiguatedHeaderValueOrThrow(HttpResponseMessage response)
-    {
-        // The header must be present in the HTTP response
-        if (response.Headers.TryGetValues("X-Disambiguated", out IEnumerable<string>? valuesEnumerable))
-        {
-            // It must hold exactly one value of type bool
-            string[] values = [.. valuesEnumerable];
-            if (values.Length == 1 && bool.TryParse(values[0], out bool disambiguated))
-            {
-                return disambiguated;
-            }
-        }
-
-        // If control reached this point, the header was either not set or invalid, thus we should throw
-        throw new InvalidOperationException(
-            $"{nameof(DefaultErrorMappingFactory)} requires the X-Disambiguated header to be set in HTTP responses and hold a single boolean value");
     }
 
     /// <summary>

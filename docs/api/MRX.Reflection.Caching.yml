@@ -1,0 +1,31 @@
+### YamlMime:ManagedReference
+items:
+- uid: MRX.Reflection.Caching
+  commentId: N:MRX.Reflection.Caching
+  id: Caching
+  parent: MRX.Reflection
+  children:
+  - MRX.Reflection.Caching.TypeCache
+  - MRX.Reflection.Caching.TypeCacheOptions
+  langs:
+  - csharp
+  - vb
+  name: MRX.Reflection.Caching
+  nameWithType: MRX.Reflection.Caching
+  fullName: MRX.Reflection.Caching
+  type: Namespace
+  assemblies:
+  - MRX.Reflection
+references:
+- uid: MRX.Reflection.Caching.TypeCache
+  commentId: T:MRX.Reflection.Caching.TypeCache
+  href: MRX.Reflection.Caching.TypeCache.html
+  name: TypeCache
+  nameWithType: TypeCache
+  fullName: MRX.Reflection.Caching.TypeCache
+- uid: MRX.Reflection.Caching.TypeCacheOptions
+  commentId: T:MRX.Reflection.Caching.TypeCacheOptions
+  href: MRX.Reflection.Caching.TypeCacheOptions.html
+  name: TypeCacheOptions
+  nameWithType: TypeCacheOptions
+  fullName: MRX.Reflection.Caching.TypeCacheOptions

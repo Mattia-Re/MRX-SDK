@@ -1,33 +1,33 @@
 ### YamlMime:ManagedReference
 items:
-- uid: MRX.Core.Configuration.ServiceCollectionExtensions
-  commentId: T:MRX.Core.Configuration.ServiceCollectionExtensions
-  id: ServiceCollectionExtensions
-  parent: MRX.Core.Configuration
+- uid: MRX.Core.Routing.RoutingExtensions
+  commentId: T:MRX.Core.Routing.RoutingExtensions
+  id: RoutingExtensions
+  parent: MRX.Core.Routing
   children: []
   langs:
   - csharp
   - vb
-  name: ServiceCollectionExtensions
-  nameWithType: ServiceCollectionExtensions
-  fullName: MRX.Core.Configuration.ServiceCollectionExtensions
+  name: RoutingExtensions
+  nameWithType: RoutingExtensions
+  fullName: MRX.Core.Routing.RoutingExtensions
   type: Class
   source:
     remote:
-      path: src/MRX.Core/src/Configuration/IServiceCollectionExtensions.cs
+      path: src/MRX.Core/src/Routing/RoutingExtensions.cs
       branch: main
       repo: https://github.com/Mattia-Re/MRX-SDK.git
-    id: ServiceCollectionExtensions
-    path: ../src/MRX.Core/src/Configuration/IServiceCollectionExtensions.cs
-    startLine: 8
+    id: RoutingExtensions
+    path: ../src/MRX.Core/src/Routing/RoutingExtensions.cs
+    startLine: 11
   assemblies:
   - MRX.Core
-  namespace: MRX.Core.Configuration
-  summary: Provides extension methods for registering MRX services on an <xref href="Microsoft.Extensions.DependencyInjection.IServiceCollection" data-throw-if-not-resolved="false"></xref>.
+  namespace: MRX.Core.Routing
+  summary: Provides extension methods for rewriting a request internally by re-running the recorded request pipeline.
   example: []
   syntax:
-    content: public static class ServiceCollectionExtensions
-    content.vb: Public Module ServiceCollectionExtensions
+    content: public static class RoutingExtensions
+    content.vb: Public Module RoutingExtensions
   inheritance:
   - System.Object
   inheritedMembers:
@@ -39,19 +39,11 @@ items:
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.ToString
 references:
-- uid: Microsoft.Extensions.DependencyInjection.IServiceCollection
-  commentId: T:Microsoft.Extensions.DependencyInjection.IServiceCollection
-  parent: Microsoft.Extensions.DependencyInjection
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection
-  name: IServiceCollection
-  nameWithType: IServiceCollection
-  fullName: Microsoft.Extensions.DependencyInjection.IServiceCollection
-- uid: MRX.Core.Configuration
-  commentId: N:MRX.Core.Configuration
-  name: MRX.Core.Configuration
-  nameWithType: MRX.Core.Configuration
-  fullName: MRX.Core.Configuration
+- uid: MRX.Core.Routing
+  commentId: N:MRX.Core.Routing
+  name: MRX.Core.Routing
+  nameWithType: MRX.Core.Routing
+  fullName: MRX.Core.Routing
   spec.csharp:
   - uid: MRX
     name: MRX
@@ -59,8 +51,8 @@ references:
   - uid: MRX.Core
     name: Core
   - name: .
-  - uid: MRX.Core.Configuration
-    name: Configuration
+  - uid: MRX.Core.Routing
+    name: Routing
   spec.vb:
   - uid: MRX
     name: MRX
@@ -68,8 +60,8 @@ references:
   - uid: MRX.Core
     name: Core
   - name: .
-  - uid: MRX.Core.Configuration
-    name: Configuration
+  - uid: MRX.Core.Routing
+    name: Routing
 - uid: System.Object
   commentId: T:System.Object
   parent: System
@@ -300,43 +292,6 @@ references:
     href: https://learn.microsoft.com/dotnet/api/system.object.tostring
   - name: (
   - name: )
-- uid: Microsoft.Extensions.DependencyInjection
-  commentId: N:Microsoft.Extensions.DependencyInjection
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft
-  name: Microsoft.Extensions.DependencyInjection
-  nameWithType: Microsoft.Extensions.DependencyInjection
-  fullName: Microsoft.Extensions.DependencyInjection
-  spec.csharp:
-  - uid: Microsoft
-    name: Microsoft
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft
-  - name: .
-  - uid: Microsoft.Extensions
-    name: Extensions
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions
-  - name: .
-  - uid: Microsoft.Extensions.DependencyInjection
-    name: DependencyInjection
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection
-  spec.vb:
-  - uid: Microsoft
-    name: Microsoft
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft
-  - name: .
-  - uid: Microsoft.Extensions
-    name: Extensions
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions
-  - name: .
-  - uid: Microsoft.Extensions.DependencyInjection
-    name: DependencyInjection
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection
 - uid: System
   commentId: N:System
   isExternal: true

@@ -19,7 +19,7 @@ items:
       repo: https://github.com/Mattia-Re/MRX-SDK.git
     id: ModelBindingConfigurationExtensions
     path: ../src/MRX.Core/src/ModelBinding/ModelBindingConfigurationExtensions.cs
-    startLine: 14
+    startLine: 15
   assemblies:
   - MRX.Core
   namespace: MRX.Core.ModelBinding

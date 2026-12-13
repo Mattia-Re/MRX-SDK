@@ -12,6 +12,12 @@
       href: concepts/root-level-errors.md
     - name: Returning Coded Errors
       href: concepts/returning-coded-errors.md
+    - name: Identity Errors
+      href: concepts/identity-errors.md
+    - name: Error Mapping Factories
+      href: concepts/error-mapping-factories.md
+    - name: Type Scanning
+      href: concepts/type-scanning.md
     - name: Model Node Accessors
       href: concepts/model-node-accessors.md
     - name: Internal Rewrites

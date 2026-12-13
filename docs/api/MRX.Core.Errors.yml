@@ -1,0 +1,38 @@
+### YamlMime:ManagedReference
+items:
+- uid: MRX.Core.Errors
+  commentId: N:MRX.Core.Errors
+  id: Errors
+  parent: MRX.Core
+  children:
+  - MRX.Core.Errors.CodedErrorsExtensions
+  - MRX.Core.Errors.IdentityErrorsExtensions
+  - MRX.Core.Errors.IdentityErrorsResult
+  langs:
+  - csharp
+  - vb
+  name: MRX.Core.Errors
+  nameWithType: MRX.Core.Errors
+  fullName: MRX.Core.Errors
+  type: Namespace
+  assemblies:
+  - MRX.Core
+references:
+- uid: MRX.Core.Errors.CodedErrorsExtensions
+  commentId: T:MRX.Core.Errors.CodedErrorsExtensions
+  href: MRX.Core.Errors.CodedErrorsExtensions.html
+  name: CodedErrorsExtensions
+  nameWithType: CodedErrorsExtensions
+  fullName: MRX.Core.Errors.CodedErrorsExtensions
+- uid: MRX.Core.Errors.IdentityErrorsExtensions
+  commentId: T:MRX.Core.Errors.IdentityErrorsExtensions
+  href: MRX.Core.Errors.IdentityErrorsExtensions.html
+  name: IdentityErrorsExtensions
+  nameWithType: IdentityErrorsExtensions
+  fullName: MRX.Core.Errors.IdentityErrorsExtensions
+- uid: MRX.Core.Errors.IdentityErrorsResult
+  commentId: T:MRX.Core.Errors.IdentityErrorsResult
+  href: MRX.Core.Errors.IdentityErrorsResult.html
+  name: IdentityErrorsResult
+  nameWithType: IdentityErrorsResult
+  fullName: MRX.Core.Errors.IdentityErrorsResult

@@ -8,12 +8,12 @@ using MRX.Core.ModelBinding;
 using MRX.Core.ModelBinding.Attributes;
 using JsonPathMatching = MRX.Json.Path.JsonPathMatching;
 
-namespace MRX.Core;
+namespace MRX.Core.Errors;
 
 /// <summary>
 ///     Provides <see cref="ControllerBase" /> extensions for returning MRX coded errors.
 /// </summary>
-public static class ControllerBaseExtensions
+public static class CodedErrorsExtensions
 {
     /// <summary>The root error key understood by the auto wiring client.</summary>
     private const string RootKey = "$";

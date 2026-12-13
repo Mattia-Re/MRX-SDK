@@ -43,6 +43,8 @@ processed, rather than flowing through the same node/leaf resolution as every ot
   [`DataBindingSources.RootError`](xref:MRX.UI.ErrorsAutoWiring.Http.DataBindingSources) — a
   dedicated string property meant to hold "an error that is not assignable to any more specific
   parameter."
+- [Identity errors](identity-errors.md) are the exception: they are all sent under `$`, so their factory
+  places each one, on the fields claiming it or on `RootError`.
 - [`DefaultErrorMappingFactory`](xref:MRX.UI.ErrorsAutoWiring.Wiring.DefaultErrorMappingFactory)
   explicitly excludes `$` when grouping keys by binding source while disambiguation is enabled,
   since it has no binding-source prefix to strip. When disambiguation is disabled, a `$` key would

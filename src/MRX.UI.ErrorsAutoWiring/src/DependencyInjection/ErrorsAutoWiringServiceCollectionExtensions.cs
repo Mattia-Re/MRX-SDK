@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using MRX.Json.Reflection.DependencyInjection;
+using MRX.Reflection.DependencyInjection;
 using MRX.UI.ErrorsAutoWiring.Abstractions;
 using MRX.UI.ErrorsAutoWiring.Http;
 using MRX.UI.ErrorsAutoWiring.ModelDiscovery;
@@ -19,19 +20,22 @@ public static class ErrorsAutoWiringServiceCollectionExtensions
         /// <summary>
         /// Registers the errors auto-wiring services, using an unconfigured <see cref="HttpClient"/>.
         /// </summary>
-        public void AddErrorsAutoWiringServices()
+        public IServiceCollection AddErrorsAutoWiringServices()
             => services.AddErrorsAutoWiringServices(_ => { });
 
         /// <summary>
         /// Registers the errors auto-wiring services.
         /// </summary>
         /// <param name="configureClient">A delegate used to configure the underlying <see cref="HttpClient"/>.</param>
-        public void AddErrorsAutoWiringServices(Action<HttpClient> configureClient)
+        public IServiceCollection AddErrorsAutoWiringServices(Action<HttpClient> configureClient)
         {
-            services.AddMrxJsonReflection();
+            services.AddMrxJsonReflection()
+                .AddMrxReflectionCache()
+                .AddMrxTypeScannerFactory();
 
             services.TryAddTransient<IModelKeyPathVisitor, ModelKeyPathVisitor>();
-            services.TryAddTransient<IErrorMappingFactory, DefaultErrorMappingFactory>();
+            services.TryAddKeyedTransient<IErrorMappingFactory, DefaultErrorMappingFactory>(ErrorsAutoWiringDependencyInjectionConstants.ErrorsMappingFactoryKey);
+            services.TryAddKeyedTransient<IErrorMappingFactory, IdentityErrorsMappingFactory>(ErrorsAutoWiringDependencyInjectionConstants.IdentityErrorsMappingFactoryKey);
 
             services.TryAddEnumerable(
                 ServiceDescriptor
@@ -39,6 +43,8 @@ public static class ErrorsAutoWiringServiceCollectionExtensions
                         ProblemDetailsHttpClientOptionsSetup>());
 
             services.AddHttpClient<ProblemDetailsHttpClient>(configureClient);
+
+            return services;
         }
     }
 }

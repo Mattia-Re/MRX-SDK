@@ -1,0 +1,125 @@
+### YamlMime:ManagedReference
+items:
+- uid: MRX.Reflection.Abstractions.ITypeScannerFactory
+  commentId: T:MRX.Reflection.Abstractions.ITypeScannerFactory
+  id: ITypeScannerFactory
+  parent: MRX.Reflection.Abstractions
+  children:
+  - MRX.Reflection.Abstractions.ITypeScannerFactory.Create(System.Object)
+  langs:
+  - csharp
+  - vb
+  name: ITypeScannerFactory
+  nameWithType: ITypeScannerFactory
+  fullName: MRX.Reflection.Abstractions.ITypeScannerFactory
+  type: Interface
+  source:
+    remote:
+      path: src/MRX.Reflection/src/MRX.Reflection/Abstractions/ITypeScannerFactory.cs
+      branch: main
+      repo: https://github.com/Mattia-Re/MRX-SDK.git
+    id: ITypeScannerFactory
+    path: ../src/MRX.Reflection/src/MRX.Reflection/Abstractions/ITypeScannerFactory.cs
+    startLine: 3
+  assemblies:
+  - MRX.Reflection
+  namespace: MRX.Reflection.Abstractions
+  summary: Creates <xref href="MRX.Reflection.Abstractions.ITypeScanner" data-throw-if-not-resolved="false"></xref> instances for the objects to scan.
+  example: []
+  syntax:
+    content: public interface ITypeScannerFactory
+    content.vb: Public Interface ITypeScannerFactory
+  derivedClasses:
+  - MRX.Reflection.TypeScannerFactory
+- uid: MRX.Reflection.Abstractions.ITypeScannerFactory.Create(System.Object)
+  commentId: M:MRX.Reflection.Abstractions.ITypeScannerFactory.Create(System.Object)
+  id: Create(System.Object)
+  parent: MRX.Reflection.Abstractions.ITypeScannerFactory
+  langs:
+  - csharp
+  - vb
+  name: Create(object)
+  nameWithType: ITypeScannerFactory.Create(object)
+  fullName: MRX.Reflection.Abstractions.ITypeScannerFactory.Create(object)
+  type: Method
+  source:
+    remote:
+      path: src/MRX.Reflection/src/MRX.Reflection/Abstractions/ITypeScannerFactory.cs
+      branch: main
+      repo: https://github.com/Mattia-Re/MRX-SDK.git
+    id: Create
+    path: ../src/MRX.Reflection/src/MRX.Reflection/Abstractions/ITypeScannerFactory.cs
+    startLine: 7
+  assemblies:
+  - MRX.Reflection
+  namespace: MRX.Reflection.Abstractions
+  summary: Creates a scanner over <code class="paramref">model</code>.
+  example: []
+  syntax:
+    content: ITypeScanner Create(object model)
+    parameters:
+    - id: model
+      type: System.Object
+      description: The root object to scan.
+    return:
+      type: MRX.Reflection.Abstractions.ITypeScanner
+    content.vb: Function Create(model As Object) As ITypeScanner
+  overload: MRX.Reflection.Abstractions.ITypeScannerFactory.Create*
+  nameWithType.vb: ITypeScannerFactory.Create(Object)
+  fullName.vb: MRX.Reflection.Abstractions.ITypeScannerFactory.Create(Object)
+  name.vb: Create(Object)
+references:
+- uid: MRX.Reflection.Abstractions.ITypeScanner
+  commentId: T:MRX.Reflection.Abstractions.ITypeScanner
+  parent: MRX.Reflection.Abstractions
+  href: MRX.Reflection.Abstractions.ITypeScanner.html
+  name: ITypeScanner
+  nameWithType: ITypeScanner
+  fullName: MRX.Reflection.Abstractions.ITypeScanner
+- uid: MRX.Reflection.Abstractions
+  commentId: N:MRX.Reflection.Abstractions
+  name: MRX.Reflection.Abstractions
+  nameWithType: MRX.Reflection.Abstractions
+  fullName: MRX.Reflection.Abstractions
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Abstractions
+    name: Abstractions
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Abstractions
+    name: Abstractions
+- uid: MRX.Reflection.Abstractions.ITypeScannerFactory.Create*
+  commentId: Overload:MRX.Reflection.Abstractions.ITypeScannerFactory.Create
+  href: MRX.Reflection.Abstractions.ITypeScannerFactory.html#MRX_Reflection_Abstractions_ITypeScannerFactory_Create_System_Object_
+  name: Create
+  nameWithType: ITypeScannerFactory.Create
+  fullName: MRX.Reflection.Abstractions.ITypeScannerFactory.Create
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System

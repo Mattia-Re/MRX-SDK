@@ -6,7 +6,7 @@
         <Nullable>enable</Nullable>
 
         <IsPackable>true</IsPackable>
-        <Version>1.0.0-rc5</Version>
+        <Version>1.0.0-rc6</Version>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <Description>Automatically wires ASP.NET Core ProblemDetails validation errors from HTTP responses into UI form/model state, for use in Blazor and similar client applications.</Description>
         <PackageTags>mrx;blazor;blazor-wasm;problemdetails;validation</PackageTags>
@@ -14,14 +14,15 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.AspNetCore.Components" Version="10.0.12"/>
-        <PackageReference Include="Microsoft.AspNetCore.Components.Forms" Version="10.0.12"/>
+        <PackageReference Include="Microsoft.AspNetCore.Components" Version="10.0.16"/>
+        <PackageReference Include="Microsoft.AspNetCore.Components.Forms" Version="10.0.16"/>
         <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.12"/>
     </ItemGroup>
 
     <ItemGroup>
         <ProjectReference Include="..\..\MRX.Core.Common\src\MRX.Core.Common.csproj"/>
         <ProjectReference Include="..\..\MRX.Json.Reflection\MRX.Json.Reflection.csproj"/>
+        <ProjectReference Include="..\..\MRX.Reflection\src\MRX.Reflection\MRX.Reflection.csproj" />
     </ItemGroup>
 
     <ItemGroup>

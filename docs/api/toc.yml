@@ -12,6 +12,13 @@ items:
       name: Common
       type: Namespace
       items:
+      - uid: MRX.Core.Common.Errors
+        name: Errors
+        type: Namespace
+        items:
+        - uid: MRX.Core.Common.Errors.ErrorTypes
+          name: ErrorTypes
+          type: Class
       - uid: MRX.Core.Common.Features
         name: Features
         type: Namespace
@@ -33,8 +40,25 @@ items:
       - uid: MRX.Core.Configuration.MrxConfigurationOptions
         name: MrxConfigurationOptions
         type: Class
-      - uid: MRX.Core.Configuration.ServiceCollectionExtensions
+    - uid: MRX.Core.DependencyInjection
+      name: DependencyInjection
+      type: Namespace
+      items:
+      - uid: MRX.Core.DependencyInjection.ServiceCollectionExtensions
         name: ServiceCollectionExtensions
+        type: Class
+    - uid: MRX.Core.Errors
+      name: Errors
+      type: Namespace
+      items:
+      - uid: MRX.Core.Errors.CodedErrorsExtensions
+        name: CodedErrorsExtensions
+        type: Class
+      - uid: MRX.Core.Errors.IdentityErrorsExtensions
+        name: IdentityErrorsExtensions
+        type: Class
+      - uid: MRX.Core.Errors.IdentityErrorsResult
+        name: IdentityErrorsResult
         type: Class
     - uid: MRX.Core.Features
       name: Features
@@ -59,6 +83,29 @@ items:
         type: Class
       - uid: MRX.Core.ModelBinding.ModelBindingOptions
         name: ModelBindingOptions
+        type: Class
+    - uid: MRX.Core.Routing
+      name: Routing
+      type: Namespace
+      items:
+      - uid: MRX.Core.Routing.Abstractions
+        name: Abstractions
+        type: Namespace
+        items:
+        - uid: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder
+          name: IExecutionPipelineRecorder
+          type: Interface
+      - uid: MRX.Core.Routing.ExecutionPipelineRecordingMiddleware
+        name: ExecutionPipelineRecordingMiddleware
+        type: Class
+      - uid: MRX.Core.Routing.ReExecuteResult
+        name: ReExecuteResult
+        type: Class
+      - uid: MRX.Core.Routing.ReExecutionTooDeepException
+        name: ReExecutionTooDeepException
+        type: Class
+      - uid: MRX.Core.Routing.RoutingExtensions
+        name: RoutingExtensions
         type: Class
     - uid: MRX.Core.ProblemDetailsExtensions
       name: ProblemDetailsExtensions
@@ -156,6 +203,69 @@ items:
     - uid: MRX.Parsing.Reflection.NumericParser
       name: NumericParser
       type: Class
+  - uid: MRX.Reflection
+    name: Reflection
+    type: Namespace
+    items:
+    - uid: MRX.Reflection.Abstractions
+      name: Abstractions
+      type: Namespace
+      items:
+      - uid: MRX.Reflection.Abstractions.Caching
+        name: Caching
+        type: Namespace
+        items:
+        - uid: MRX.Reflection.Abstractions.Caching.ITypeCache
+          name: ITypeCache
+          type: Interface
+      - uid: MRX.Reflection.Abstractions.ITypeScanner
+        name: ITypeScanner
+        type: Interface
+      - uid: MRX.Reflection.Abstractions.ITypeScannerFactory
+        name: ITypeScannerFactory
+        type: Interface
+    - uid: MRX.Reflection.Attributes
+      name: Attributes
+      type: Namespace
+      items:
+      - uid: MRX.Reflection.Attributes.ScannedAttribute
+        name: ScannedAttribute
+        type: Class
+    - uid: MRX.Reflection.Caching
+      name: Caching
+      type: Namespace
+      items:
+      - uid: MRX.Reflection.Caching.TypeCache
+        name: TypeCache
+        type: Class
+      - uid: MRX.Reflection.Caching.TypeCacheOptions
+        name: TypeCacheOptions
+        type: Class
+    - uid: MRX.Reflection.DependencyInjection
+      name: DependencyInjection
+      type: Namespace
+      items:
+      - uid: MRX.Reflection.DependencyInjection.CachingExtensions
+        name: CachingExtensions
+        type: Class
+      - uid: MRX.Reflection.DependencyInjection.TypeScannerExtensions
+        name: TypeScannerExtensions
+        type: Class
+    - uid: MRX.Reflection.InvalidOperationExceptionExtensions
+      name: InvalidOperationExceptionExtensions
+      type: Class
+    - uid: MRX.Reflection.NullableExtensions
+      name: NullableExtensions
+      type: Class
+    - uid: MRX.Reflection.PropertyGetterException
+      name: PropertyGetterException
+      type: Class
+    - uid: MRX.Reflection.TypeScanner
+      name: TypeScanner
+      type: Class
+    - uid: MRX.Reflection.TypeScannerFactory
+      name: TypeScannerFactory
+      type: Class
   - uid: MRX.UI.ErrorsAutoWiring
     name: UI.ErrorsAutoWiring
     type: Namespace
@@ -174,6 +284,9 @@ items:
       name: DependencyInjection
       type: Namespace
       items:
+      - uid: MRX.UI.ErrorsAutoWiring.DependencyInjection.ErrorsAutoWiringDependencyInjectionConstants
+        name: ErrorsAutoWiringDependencyInjectionConstants
+        type: Class
       - uid: MRX.UI.ErrorsAutoWiring.DependencyInjection.ErrorsAutoWiringServiceCollectionExtensions
         name: ErrorsAutoWiringServiceCollectionExtensions
         type: Class
@@ -212,5 +325,11 @@ items:
       items:
       - uid: MRX.UI.ErrorsAutoWiring.Wiring.DefaultErrorMappingFactory
         name: DefaultErrorMappingFactory
+        type: Class
+      - uid: MRX.UI.ErrorsAutoWiring.Wiring.IdentityCodeAttribute
+        name: IdentityCodeAttribute
+        type: Class
+      - uid: MRX.UI.ErrorsAutoWiring.Wiring.IdentityErrorsMappingFactory
+        name: IdentityErrorsMappingFactory
         type: Class
 memberLayout: SamePage

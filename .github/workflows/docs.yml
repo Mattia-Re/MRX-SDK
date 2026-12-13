@@ -40,7 +40,10 @@ jobs:
 
       - name: Build docs
         working-directory: ./docs
-        run: docfx build docfx.json
+        run: |
+          rm -f api/*.yml
+          docfx metadata docfx.json
+          docfx build docfx.json
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

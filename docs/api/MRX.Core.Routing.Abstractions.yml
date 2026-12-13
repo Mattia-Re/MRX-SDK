@@ -1,0 +1,24 @@
+### YamlMime:ManagedReference
+items:
+- uid: MRX.Core.Routing.Abstractions
+  commentId: N:MRX.Core.Routing.Abstractions
+  id: Abstractions
+  parent: MRX.Core.Routing
+  children:
+  - MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder
+  langs:
+  - csharp
+  - vb
+  name: MRX.Core.Routing.Abstractions
+  nameWithType: MRX.Core.Routing.Abstractions
+  fullName: MRX.Core.Routing.Abstractions
+  type: Namespace
+  assemblies:
+  - MRX.Core
+references:
+- uid: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder
+  commentId: T:MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder
+  href: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder.html
+  name: IExecutionPipelineRecorder
+  nameWithType: IExecutionPipelineRecorder
+  fullName: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder

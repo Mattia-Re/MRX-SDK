@@ -1,0 +1,75 @@
+### YamlMime:ManagedReference
+items:
+- uid: MRX.Core.Routing
+  commentId: N:MRX.Core.Routing
+  id: Routing
+  parent: MRX.Core
+  children:
+  - MRX.Core.Routing.Abstractions
+  - MRX.Core.Routing.ExecutionPipelineRecordingMiddleware
+  - MRX.Core.Routing.ReExecuteResult
+  - MRX.Core.Routing.ReExecutionTooDeepException
+  - MRX.Core.Routing.RoutingExtensions
+  langs:
+  - csharp
+  - vb
+  name: MRX.Core.Routing
+  nameWithType: MRX.Core.Routing
+  fullName: MRX.Core.Routing
+  type: Namespace
+  assemblies:
+  - MRX.Core
+references:
+- uid: MRX.Core.Routing.Abstractions
+  commentId: N:MRX.Core.Routing.Abstractions
+  name: MRX.Core.Routing.Abstractions
+  nameWithType: MRX.Core.Routing.Abstractions
+  fullName: MRX.Core.Routing.Abstractions
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Core
+    name: Core
+  - name: .
+  - uid: MRX.Core.Routing
+    name: Routing
+  - name: .
+  - uid: MRX.Core.Routing.Abstractions
+    name: Abstractions
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Core
+    name: Core
+  - name: .
+  - uid: MRX.Core.Routing
+    name: Routing
+  - name: .
+  - uid: MRX.Core.Routing.Abstractions
+    name: Abstractions
+- uid: MRX.Core.Routing.ExecutionPipelineRecordingMiddleware
+  commentId: T:MRX.Core.Routing.ExecutionPipelineRecordingMiddleware
+  href: MRX.Core.Routing.ExecutionPipelineRecordingMiddleware.html
+  name: ExecutionPipelineRecordingMiddleware
+  nameWithType: ExecutionPipelineRecordingMiddleware
+  fullName: MRX.Core.Routing.ExecutionPipelineRecordingMiddleware
+- uid: MRX.Core.Routing.ReExecuteResult
+  commentId: T:MRX.Core.Routing.ReExecuteResult
+  href: MRX.Core.Routing.ReExecuteResult.html
+  name: ReExecuteResult
+  nameWithType: ReExecuteResult
+  fullName: MRX.Core.Routing.ReExecuteResult
+- uid: MRX.Core.Routing.ReExecutionTooDeepException
+  commentId: T:MRX.Core.Routing.ReExecutionTooDeepException
+  href: MRX.Core.Routing.ReExecutionTooDeepException.html
+  name: ReExecutionTooDeepException
+  nameWithType: ReExecutionTooDeepException
+  fullName: MRX.Core.Routing.ReExecutionTooDeepException
+- uid: MRX.Core.Routing.RoutingExtensions
+  commentId: T:MRX.Core.Routing.RoutingExtensions
+  href: MRX.Core.Routing.RoutingExtensions.html
+  name: RoutingExtensions
+  nameWithType: RoutingExtensions
+  fullName: MRX.Core.Routing.RoutingExtensions

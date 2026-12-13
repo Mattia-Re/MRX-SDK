@@ -1,0 +1,24 @@
+### YamlMime:ManagedReference
+items:
+- uid: MRX.Core.Common.Errors
+  commentId: N:MRX.Core.Common.Errors
+  id: Errors
+  parent: MRX.Core.Common
+  children:
+  - MRX.Core.Common.Errors.ErrorTypes
+  langs:
+  - csharp
+  - vb
+  name: MRX.Core.Common.Errors
+  nameWithType: MRX.Core.Common.Errors
+  fullName: MRX.Core.Common.Errors
+  type: Namespace
+  assemblies:
+  - MRX.Core.Common
+references:
+- uid: MRX.Core.Common.Errors.ErrorTypes
+  commentId: T:MRX.Core.Common.Errors.ErrorTypes
+  href: MRX.Core.Common.Errors.ErrorTypes.html
+  name: ErrorTypes
+  nameWithType: ErrorTypes
+  fullName: MRX.Core.Common.Errors.ErrorTypes

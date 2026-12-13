@@ -5,7 +5,7 @@ items:
   id: ProblemDetailsHttpClientOptionsSetup
   parent: MRX.UI.ErrorsAutoWiring.DependencyInjection
   children:
-  - MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.#ctor(MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory)
+  - MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.#ctor(MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory,MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory)
   - MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.Configure(MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions)
   langs:
   - csharp
@@ -21,11 +21,14 @@ items:
       repo: https://github.com/Mattia-Re/MRX-SDK.git
     id: ProblemDetailsHttpClientOptionsSetup
     path: ../src/MRX.UI.ErrorsAutoWiring/src/DependencyInjection/ProblemDetailsHttpClientOptionsSetup.cs
-    startLine: 10
+    startLine: 13
   assemblies:
   - MRX.UI.ErrorsAutoWiring
   namespace: MRX.UI.ErrorsAutoWiring.DependencyInjection
-  summary: Configures <xref href="MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions" data-throw-if-not-resolved="false"></xref> to use the registered <xref href="MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory" data-throw-if-not-resolved="false"></xref>.
+  summary: >-
+    Configures <xref href="MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions" data-throw-if-not-resolved="false"></xref> to use the registered <xref href="MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory" data-throw-if-not-resolved="false"></xref>
+
+    implementations.
   example: []
   syntax:
     content: 'public class ProblemDetailsHttpClientOptionsSetup : IConfigureOptions<ProblemDetailsHttpClientOptions>'
@@ -42,16 +45,16 @@ items:
   - System.Object.MemberwiseClone
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.ToString
-- uid: MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.#ctor(MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory)
-  commentId: M:MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.#ctor(MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory)
-  id: '#ctor(MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory)'
+- uid: MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.#ctor(MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory,MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory)
+  commentId: M:MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.#ctor(MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory,MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory)
+  id: '#ctor(MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory,MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory)'
   parent: MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup
   langs:
   - csharp
   - vb
-  name: ProblemDetailsHttpClientOptionsSetup(IErrorMappingFactory)
-  nameWithType: ProblemDetailsHttpClientOptionsSetup.ProblemDetailsHttpClientOptionsSetup(IErrorMappingFactory)
-  fullName: MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.ProblemDetailsHttpClientOptionsSetup(MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory)
+  name: ProblemDetailsHttpClientOptionsSetup(IErrorMappingFactory, IErrorMappingFactory)
+  nameWithType: ProblemDetailsHttpClientOptionsSetup.ProblemDetailsHttpClientOptionsSetup(IErrorMappingFactory, IErrorMappingFactory)
+  fullName: MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.ProblemDetailsHttpClientOptionsSetup(MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory, MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory)
   type: Constructor
   source:
     remote:
@@ -60,23 +63,41 @@ items:
       repo: https://github.com/Mattia-Re/MRX-SDK.git
     id: .ctor
     path: ../src/MRX.UI.ErrorsAutoWiring/src/DependencyInjection/ProblemDetailsHttpClientOptionsSetup.cs
-    startLine: 10
+    startLine: 13
   assemblies:
   - MRX.UI.ErrorsAutoWiring
   namespace: MRX.UI.ErrorsAutoWiring.DependencyInjection
-  summary: Configures <xref href="MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions" data-throw-if-not-resolved="false"></xref> to use the registered <xref href="MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory" data-throw-if-not-resolved="false"></xref>.
+  summary: >-
+    Configures <xref href="MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions" data-throw-if-not-resolved="false"></xref> to use the registered <xref href="MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory" data-throw-if-not-resolved="false"></xref>
+
+    implementations.
   example: []
   syntax:
-    content: public ProblemDetailsHttpClientOptionsSetup(IErrorMappingFactory errorMappingFactory)
+    content: public ProblemDetailsHttpClientOptionsSetup(IErrorMappingFactory errorMappingFactory, IErrorMappingFactory identityErrorMappingFactory)
     parameters:
     - id: errorMappingFactory
       type: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory
-      description: The error mapping factory used to build the options' error mapping delegate.
-    content.vb: Public Sub New(errorMappingFactory As IErrorMappingFactory)
+      description: The factory used to map coded errors.
+      attributes:
+      - type: Microsoft.Extensions.DependencyInjection.FromKeyedServicesAttribute
+        ctor: Microsoft.Extensions.DependencyInjection.FromKeyedServicesAttribute.#ctor(System.Object)
+        arguments:
+        - type: System.String
+          value: MRX.ErrorsMappingFactory
+    - id: identityErrorMappingFactory
+      type: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory
+      description: The factory used to map identity errors.
+      attributes:
+      - type: Microsoft.Extensions.DependencyInjection.FromKeyedServicesAttribute
+        ctor: Microsoft.Extensions.DependencyInjection.FromKeyedServicesAttribute.#ctor(System.Object)
+        arguments:
+        - type: System.String
+          value: MRX.IdentityErrorsMappingFactory
+    content.vb: Public Sub New(errorMappingFactory As IErrorMappingFactory, identityErrorMappingFactory As IErrorMappingFactory)
   overload: MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.#ctor*
-  nameWithType.vb: ProblemDetailsHttpClientOptionsSetup.New(IErrorMappingFactory)
-  fullName.vb: MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.New(MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory)
-  name.vb: New(IErrorMappingFactory)
+  nameWithType.vb: ProblemDetailsHttpClientOptionsSetup.New(IErrorMappingFactory, IErrorMappingFactory)
+  fullName.vb: MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.New(MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory, MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory)
+  name.vb: New(IErrorMappingFactory, IErrorMappingFactory)
 - uid: MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.Configure(MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions)
   commentId: M:MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.Configure(MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions)
   id: Configure(MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions)
@@ -95,14 +116,16 @@ items:
       repo: https://github.com/Mattia-Re/MRX-SDK.git
     id: Configure
     path: ../src/MRX.UI.ErrorsAutoWiring/src/DependencyInjection/ProblemDetailsHttpClientOptionsSetup.cs
-    startLine: 18
+    startLine: 23
   assemblies:
   - MRX.UI.ErrorsAutoWiring
   namespace: MRX.UI.ErrorsAutoWiring.DependencyInjection
   summary: >-
-    Sets <xref href="MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.ErrorMappingFactory" data-throw-if-not-resolved="false"></xref> to the registered
+    Sets <xref href="MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.ErrorMappingFactory" data-throw-if-not-resolved="false"></xref> and
 
-    <xref href="MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext%2cSystem.Collections.Generic.Dictionary%7bSystem.String%2cMRX.Core.Common.ModelBinding.CodedError%5b%5d%7d%2cSystem.Net.Http.HttpResponseMessage)" data-throw-if-not-resolved="false"></xref> method.
+    <xref href="MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory" data-throw-if-not-resolved="false"></xref> to the registered factories'
+
+    <xref href="MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext%2cSystem.Collections.Generic.Dictionary%7bSystem.String%2cMRX.Core.Common.ModelBinding.CodedError%5b%5d%7d%2cSystem.Boolean)" data-throw-if-not-resolved="false"></xref> methods.
   example: []
   syntax:
     content: public void Configure(ProblemDetailsHttpClientOptions options)
@@ -553,7 +576,7 @@ references:
     href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.options
 - uid: MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.#ctor*
   commentId: Overload:MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.#ctor
-  href: MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.html#MRX_UI_ErrorsAutoWiring_DependencyInjection_ProblemDetailsHttpClientOptionsSetup__ctor_MRX_UI_ErrorsAutoWiring_Abstractions_IErrorMappingFactory_
+  href: MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.html#MRX_UI_ErrorsAutoWiring_DependencyInjection_ProblemDetailsHttpClientOptionsSetup__ctor_MRX_UI_ErrorsAutoWiring_Abstractions_IErrorMappingFactory_MRX_UI_ErrorsAutoWiring_Abstractions_IErrorMappingFactory_
   name: ProblemDetailsHttpClientOptionsSetup
   nameWithType: ProblemDetailsHttpClientOptionsSetup.ProblemDetailsHttpClientOptionsSetup
   fullName: MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.ProblemDetailsHttpClientOptionsSetup
@@ -566,21 +589,27 @@ references:
   name: ErrorMappingFactory
   nameWithType: ProblemDetailsHttpClientOptions.ErrorMappingFactory
   fullName: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.ErrorMappingFactory
-- uid: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Net.Http.HttpResponseMessage)
-  commentId: M:MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Net.Http.HttpResponseMessage)
+- uid: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory
+  commentId: P:MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory
+  href: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.html#MRX_UI_ErrorsAutoWiring_Http_ProblemDetailsHttpClientOptions_IdentityErrorMappingFactory
+  name: IdentityErrorMappingFactory
+  nameWithType: ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory
+  fullName: MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClientOptions.IdentityErrorMappingFactory
+- uid: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Boolean)
+  commentId: M:MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Boolean)
   parent: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory
   isExternal: true
-  href: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.html#MRX_UI_ErrorsAutoWiring_Abstractions_IErrorMappingFactory_CreateErrorFieldMap_Microsoft_AspNetCore_Components_Forms_EditContext_System_Collections_Generic_Dictionary_System_String_MRX_Core_Common_ModelBinding_CodedError____System_Net_Http_HttpResponseMessage_
-  name: CreateErrorFieldMap(EditContext, Dictionary<string, CodedError[]>, HttpResponseMessage)
-  nameWithType: IErrorMappingFactory.CreateErrorFieldMap(EditContext, Dictionary<string, CodedError[]>, HttpResponseMessage)
-  fullName: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext, System.Collections.Generic.Dictionary<string, MRX.Core.Common.ModelBinding.CodedError[]>, System.Net.Http.HttpResponseMessage)
-  nameWithType.vb: IErrorMappingFactory.CreateErrorFieldMap(EditContext, Dictionary(Of String, CodedError()), HttpResponseMessage)
-  fullName.vb: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext, System.Collections.Generic.Dictionary(Of String, MRX.Core.Common.ModelBinding.CodedError()), System.Net.Http.HttpResponseMessage)
-  name.vb: CreateErrorFieldMap(EditContext, Dictionary(Of String, CodedError()), HttpResponseMessage)
+  href: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.html#MRX_UI_ErrorsAutoWiring_Abstractions_IErrorMappingFactory_CreateErrorFieldMap_Microsoft_AspNetCore_Components_Forms_EditContext_System_Collections_Generic_Dictionary_System_String_MRX_Core_Common_ModelBinding_CodedError____System_Boolean_
+  name: CreateErrorFieldMap(EditContext, Dictionary<string, CodedError[]>, bool)
+  nameWithType: IErrorMappingFactory.CreateErrorFieldMap(EditContext, Dictionary<string, CodedError[]>, bool)
+  fullName: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext, System.Collections.Generic.Dictionary<string, MRX.Core.Common.ModelBinding.CodedError[]>, bool)
+  nameWithType.vb: IErrorMappingFactory.CreateErrorFieldMap(EditContext, Dictionary(Of String, CodedError()), Boolean)
+  fullName.vb: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext, System.Collections.Generic.Dictionary(Of String, MRX.Core.Common.ModelBinding.CodedError()), Boolean)
+  name.vb: CreateErrorFieldMap(EditContext, Dictionary(Of String, CodedError()), Boolean)
   spec.csharp:
-  - uid: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Net.Http.HttpResponseMessage)
+  - uid: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Boolean)
     name: CreateErrorFieldMap
-    href: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.html#MRX_UI_ErrorsAutoWiring_Abstractions_IErrorMappingFactory_CreateErrorFieldMap_Microsoft_AspNetCore_Components_Forms_EditContext_System_Collections_Generic_Dictionary_System_String_MRX_Core_Common_ModelBinding_CodedError____System_Net_Http_HttpResponseMessage_
+    href: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.html#MRX_UI_ErrorsAutoWiring_Abstractions_IErrorMappingFactory_CreateErrorFieldMap_Microsoft_AspNetCore_Components_Forms_EditContext_System_Collections_Generic_Dictionary_System_String_MRX_Core_Common_ModelBinding_CodedError____System_Boolean_
   - name: (
   - uid: Microsoft.AspNetCore.Components.Forms.EditContext
     name: EditContext
@@ -607,15 +636,15 @@ references:
   - name: '>'
   - name: ','
   - name: " "
-  - uid: System.Net.Http.HttpResponseMessage
-    name: HttpResponseMessage
+  - uid: System.Boolean
+    name: bool
     isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.net.http.httpresponsemessage
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
   spec.vb:
-  - uid: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Net.Http.HttpResponseMessage)
+  - uid: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Boolean)
     name: CreateErrorFieldMap
-    href: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.html#MRX_UI_ErrorsAutoWiring_Abstractions_IErrorMappingFactory_CreateErrorFieldMap_Microsoft_AspNetCore_Components_Forms_EditContext_System_Collections_Generic_Dictionary_System_String_MRX_Core_Common_ModelBinding_CodedError____System_Net_Http_HttpResponseMessage_
+    href: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.html#MRX_UI_ErrorsAutoWiring_Abstractions_IErrorMappingFactory_CreateErrorFieldMap_Microsoft_AspNetCore_Components_Forms_EditContext_System_Collections_Generic_Dictionary_System_String_MRX_Core_Common_ModelBinding_CodedError____System_Boolean_
   - name: (
   - uid: Microsoft.AspNetCore.Components.Forms.EditContext
     name: EditContext
@@ -644,10 +673,10 @@ references:
   - name: )
   - name: ','
   - name: " "
-  - uid: System.Net.Http.HttpResponseMessage
-    name: HttpResponseMessage
+  - uid: System.Boolean
+    name: Boolean
     isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.net.http.httpresponsemessage
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
 - uid: MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.Configure*
   commentId: Overload:MRX.UI.ErrorsAutoWiring.DependencyInjection.ProblemDetailsHttpClientOptionsSetup.Configure

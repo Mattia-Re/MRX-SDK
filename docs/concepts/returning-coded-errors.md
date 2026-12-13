@@ -23,6 +23,13 @@ extension holding a `Dictionary<string, CodedError[]>` — the same structure pr
 validation, which is what [`ProblemDetailsHttpClient`](xref:MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClient)
 reads on the client.
 
+The extensions are in the `MRX.Core.Errors` namespace.
+
+> [!NOTE]
+> Upgrading from `MRX.Core` 1.1.0-rc3: `CodedErrors` moved from `MRX.Core.ControllerBaseExtensions` to
+> [`MRX.Core.Errors.CodedErrorsExtensions`](xref:MRX.Core.Errors.CodedErrorsExtensions). Add
+> `using MRX.Core.Errors;` where you call it.
+
 ## Overloads
 
 | Overload | Errors are keyed under |
@@ -72,6 +79,6 @@ those produced by model binding validation, and `$` can be used for a root-level
 
 - The `errors` extension is always a `Dictionary<string, CodedError[]>`, so even the non-keyed overloads
   produce `{ "$": [...] }` rather than a bare array. A bare array would not be recognized by the client.
-- `DefaultErrorMappingFactory` requires the `X-Disambiguated` response header. It is normally set during
+- `ProblemDetailsHttpClient` requires the `X-Disambiguated` response header. It is normally set during
   model validation, which doesn't run for errors you raise yourself, so `CodedErrors` adds it when
   absent (`true` if the action has `[Disambiguate]`, `false` otherwise).

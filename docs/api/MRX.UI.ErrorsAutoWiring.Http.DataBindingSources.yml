@@ -7,6 +7,8 @@ items:
   children:
   - MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Body
   - MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.GetEnumerator
+  - MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Header
+  - MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Path
   - MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Query
   - MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.RootError
   langs:
@@ -27,7 +29,7 @@ items:
   assemblies:
   - MRX.UI.ErrorsAutoWiring
   namespace: MRX.UI.ErrorsAutoWiring.Http
-  summary: Holds the model binding sources (body and query) attached to an <xref href="Microsoft.AspNetCore.Components.Forms.EditContext" data-throw-if-not-resolved="false"></xref>.
+  summary: Holds the model binding sources (body, query, path and header) attached to an <xref href="Microsoft.AspNetCore.Components.Forms.EditContext" data-throw-if-not-resolved="false"></xref>.
   example: []
   syntax:
     content: 'public class DataBindingSources : IEnumerable<object?>, IEnumerable'
@@ -138,6 +140,68 @@ items:
       type: System.Object
     content.vb: Public Property Query As Object
   overload: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Query*
+- uid: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Path
+  commentId: P:MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Path
+  id: Path
+  parent: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources
+  langs:
+  - csharp
+  - vb
+  name: Path
+  nameWithType: DataBindingSources.Path
+  fullName: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Path
+  type: Property
+  source:
+    remote:
+      path: src/MRX.UI.ErrorsAutoWiring/src/Http/DataBindingSources.cs
+      branch: main
+      repo: https://github.com/Mattia-Re/MRX-SDK.git
+    id: Path
+    path: ../src/MRX.UI.ErrorsAutoWiring/src/Http/DataBindingSources.cs
+    startLine: 27
+  assemblies:
+  - MRX.UI.ErrorsAutoWiring
+  namespace: MRX.UI.ErrorsAutoWiring.Http
+  summary: The model bound from the request's route values.
+  example: []
+  syntax:
+    content: public object? Path { get; set; }
+    parameters: []
+    return:
+      type: System.Object
+    content.vb: Public Property Path As Object
+  overload: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Path*
+- uid: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Header
+  commentId: P:MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Header
+  id: Header
+  parent: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources
+  langs:
+  - csharp
+  - vb
+  name: Header
+  nameWithType: DataBindingSources.Header
+  fullName: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Header
+  type: Property
+  source:
+    remote:
+      path: src/MRX.UI.ErrorsAutoWiring/src/Http/DataBindingSources.cs
+      branch: main
+      repo: https://github.com/Mattia-Re/MRX-SDK.git
+    id: Header
+    path: ../src/MRX.UI.ErrorsAutoWiring/src/Http/DataBindingSources.cs
+    startLine: 32
+  assemblies:
+  - MRX.UI.ErrorsAutoWiring
+  namespace: MRX.UI.ErrorsAutoWiring.Http
+  summary: The model bound from the request headers.
+  example: []
+  syntax:
+    content: public object? Header { get; set; }
+    parameters: []
+    return:
+      type: System.Object
+    content.vb: Public Property Header As Object
+  overload: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Header*
 - uid: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.GetEnumerator
   commentId: M:MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.GetEnumerator
   id: GetEnumerator
@@ -156,11 +220,14 @@ items:
       repo: https://github.com/Mattia-Re/MRX-SDK.git
     id: GetEnumerator
     path: ../src/MRX.UI.ErrorsAutoWiring/src/Http/DataBindingSources.cs
-    startLine: 28
+    startLine: 39
   assemblies:
   - MRX.UI.ErrorsAutoWiring
   namespace: MRX.UI.ErrorsAutoWiring.Http
-  summary: Enumerates the binding sources, i.e. <xref href="MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Body" data-throw-if-not-resolved="false"></xref> followed by <xref href="MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Query" data-throw-if-not-resolved="false"></xref>.
+  summary: >-
+    Enumerates the binding sources, i.e. <xref href="MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Body" data-throw-if-not-resolved="false"></xref>, <xref href="MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Query" data-throw-if-not-resolved="false"></xref>, <xref href="MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Path" data-throw-if-not-resolved="false"></xref> and
+
+    <xref href="MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Header" data-throw-if-not-resolved="false"></xref>, in that order.
   example: []
   syntax:
     content: public IEnumerator<object?> GetEnumerator()
@@ -657,6 +724,18 @@ references:
   name: Query
   nameWithType: DataBindingSources.Query
   fullName: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Query
+- uid: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Path*
+  commentId: Overload:MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Path
+  href: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.html#MRX_UI_ErrorsAutoWiring_Http_DataBindingSources_Path
+  name: Path
+  nameWithType: DataBindingSources.Path
+  fullName: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Path
+- uid: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Header*
+  commentId: Overload:MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Header
+  href: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.html#MRX_UI_ErrorsAutoWiring_Http_DataBindingSources_Header
+  name: Header
+  nameWithType: DataBindingSources.Header
+  fullName: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Header
 - uid: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Body
   commentId: P:MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Body
   href: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.html#MRX_UI_ErrorsAutoWiring_Http_DataBindingSources_Body
@@ -669,6 +748,18 @@ references:
   name: Query
   nameWithType: DataBindingSources.Query
   fullName: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Query
+- uid: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Path
+  commentId: P:MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Path
+  href: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.html#MRX_UI_ErrorsAutoWiring_Http_DataBindingSources_Path
+  name: Path
+  nameWithType: DataBindingSources.Path
+  fullName: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Path
+- uid: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Header
+  commentId: P:MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Header
+  href: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.html#MRX_UI_ErrorsAutoWiring_Http_DataBindingSources_Header
+  name: Header
+  nameWithType: DataBindingSources.Header
+  fullName: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.Header
 - uid: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.GetEnumerator*
   commentId: Overload:MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.GetEnumerator
   href: MRX.UI.ErrorsAutoWiring.Http.DataBindingSources.html#MRX_UI_ErrorsAutoWiring_Http_DataBindingSources_GetEnumerator

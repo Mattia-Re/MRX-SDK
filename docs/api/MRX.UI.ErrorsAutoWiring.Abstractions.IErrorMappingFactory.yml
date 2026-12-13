@@ -5,7 +5,7 @@ items:
   id: IErrorMappingFactory
   parent: MRX.UI.ErrorsAutoWiring.Abstractions
   children:
-  - MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Net.Http.HttpResponseMessage)
+  - MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Boolean)
   langs:
   - csharp
   - vb
@@ -31,16 +31,17 @@ items:
     content.vb: Public Interface IErrorMappingFactory
   derivedClasses:
   - MRX.UI.ErrorsAutoWiring.Wiring.DefaultErrorMappingFactory
-- uid: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Net.Http.HttpResponseMessage)
-  commentId: M:MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Net.Http.HttpResponseMessage)
-  id: CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Net.Http.HttpResponseMessage)
+  - MRX.UI.ErrorsAutoWiring.Wiring.IdentityErrorsMappingFactory
+- uid: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Boolean)
+  commentId: M:MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Boolean)
+  id: CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext,System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]},System.Boolean)
   parent: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory
   langs:
   - csharp
   - vb
-  name: CreateErrorFieldMap(EditContext, Dictionary<string, CodedError[]>, HttpResponseMessage)
-  nameWithType: IErrorMappingFactory.CreateErrorFieldMap(EditContext, Dictionary<string, CodedError[]>, HttpResponseMessage)
-  fullName: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext, System.Collections.Generic.Dictionary<string, MRX.Core.Common.ModelBinding.CodedError[]>, System.Net.Http.HttpResponseMessage)
+  name: CreateErrorFieldMap(EditContext, Dictionary<string, CodedError[]>, bool)
+  nameWithType: IErrorMappingFactory.CreateErrorFieldMap(EditContext, Dictionary<string, CodedError[]>, bool)
+  fullName: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext, System.Collections.Generic.Dictionary<string, MRX.Core.Common.ModelBinding.CodedError[]>, bool)
   type: Method
   source:
     remote:
@@ -56,7 +57,7 @@ items:
   summary: Builds a map of field identifiers to their associated coded errors.
   example: []
   syntax:
-    content: Dictionary<FieldIdentifier, List<CodedError>> CreateErrorFieldMap(EditContext editContext, Dictionary<string, CodedError[]> errors, HttpResponseMessage response)
+    content: Dictionary<FieldIdentifier, List<CodedError>> CreateErrorFieldMap(EditContext editContext, Dictionary<string, CodedError[]> errors, bool disambiguated)
     parameters:
     - id: editContext
       type: Microsoft.AspNetCore.Components.Forms.EditContext
@@ -64,17 +65,17 @@ items:
     - id: errors
       type: System.Collections.Generic.Dictionary{System.String,MRX.Core.Common.ModelBinding.CodedError[]}
       description: The coded errors, keyed by the server-provided error key.
-    - id: response
-      type: System.Net.Http.HttpResponseMessage
-      description: The HTTP response the errors were extracted from.
+    - id: disambiguated
+      type: System.Boolean
+      description: Whether the error keys are prefixed with their binding source name.
     return:
       type: System.Collections.Generic.Dictionary{Microsoft.AspNetCore.Components.Forms.FieldIdentifier,System.Collections.Generic.List{MRX.Core.Common.ModelBinding.CodedError}}
       description: A dictionary linking each resolved field identifier to the list of errors that apply to it.
-    content.vb: Function CreateErrorFieldMap(editContext As EditContext, errors As Dictionary(Of String, CodedError()), response As HttpResponseMessage) As Dictionary(Of FieldIdentifier, List(Of CodedError))
+    content.vb: Function CreateErrorFieldMap(editContext As EditContext, errors As Dictionary(Of String, CodedError()), disambiguated As Boolean) As Dictionary(Of FieldIdentifier, List(Of CodedError))
   overload: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap*
-  nameWithType.vb: IErrorMappingFactory.CreateErrorFieldMap(EditContext, Dictionary(Of String, CodedError()), HttpResponseMessage)
-  fullName.vb: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext, System.Collections.Generic.Dictionary(Of String, MRX.Core.Common.ModelBinding.CodedError()), System.Net.Http.HttpResponseMessage)
-  name.vb: CreateErrorFieldMap(EditContext, Dictionary(Of String, CodedError()), HttpResponseMessage)
+  nameWithType.vb: IErrorMappingFactory.CreateErrorFieldMap(EditContext, Dictionary(Of String, CodedError()), Boolean)
+  fullName.vb: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap(Microsoft.AspNetCore.Components.Forms.EditContext, System.Collections.Generic.Dictionary(Of String, MRX.Core.Common.ModelBinding.CodedError()), Boolean)
+  name.vb: CreateErrorFieldMap(EditContext, Dictionary(Of String, CodedError()), Boolean)
 references:
 - uid: Microsoft.AspNetCore.Components.Forms.EditContext
   commentId: T:Microsoft.AspNetCore.Components.Forms.EditContext
@@ -162,7 +163,7 @@ references:
     href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.components.forms
 - uid: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap*
   commentId: Overload:MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap
-  href: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.html#MRX_UI_ErrorsAutoWiring_Abstractions_IErrorMappingFactory_CreateErrorFieldMap_Microsoft_AspNetCore_Components_Forms_EditContext_System_Collections_Generic_Dictionary_System_String_MRX_Core_Common_ModelBinding_CodedError____System_Net_Http_HttpResponseMessage_
+  href: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.html#MRX_UI_ErrorsAutoWiring_Abstractions_IErrorMappingFactory_CreateErrorFieldMap_Microsoft_AspNetCore_Components_Forms_EditContext_System_Collections_Generic_Dictionary_System_String_MRX_Core_Common_ModelBinding_CodedError____System_Boolean_
   name: CreateErrorFieldMap
   nameWithType: IErrorMappingFactory.CreateErrorFieldMap
   fullName: MRX.UI.ErrorsAutoWiring.Abstractions.IErrorMappingFactory.CreateErrorFieldMap
@@ -215,14 +216,17 @@ references:
   - name: (
   - name: )
   - name: )
-- uid: System.Net.Http.HttpResponseMessage
-  commentId: T:System.Net.Http.HttpResponseMessage
-  parent: System.Net.Http
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
   isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.net.http.httpresponsemessage
-  name: HttpResponseMessage
-  nameWithType: HttpResponseMessage
-  fullName: System.Net.Http.HttpResponseMessage
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
 - uid: System.Collections.Generic.Dictionary{Microsoft.AspNetCore.Components.Forms.FieldIdentifier,System.Collections.Generic.List{MRX.Core.Common.ModelBinding.CodedError}}
   commentId: T:System.Collections.Generic.Dictionary{Microsoft.AspNetCore.Components.Forms.FieldIdentifier,System.Collections.Generic.List{MRX.Core.Common.ModelBinding.CodedError}}
   parent: System.Collections.Generic
@@ -353,40 +357,10 @@ references:
     name: Generic
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.collections.generic
-- uid: System.Net.Http
-  commentId: N:System.Net.Http
+- uid: System
+  commentId: N:System
   isExternal: true
   href: https://learn.microsoft.com/dotnet/api/system
-  name: System.Net.Http
-  nameWithType: System.Net.Http
-  fullName: System.Net.Http
-  spec.csharp:
-  - uid: System
-    name: System
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system
-  - name: .
-  - uid: System.Net
-    name: Net
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.net
-  - name: .
-  - uid: System.Net.Http
-    name: Http
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.net.http
-  spec.vb:
-  - uid: System
-    name: System
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system
-  - name: .
-  - uid: System.Net
-    name: Net
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.net
-  - name: .
-  - uid: System.Net.Http
-    name: Http
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.net.http
+  name: System
+  nameWithType: System
+  fullName: System

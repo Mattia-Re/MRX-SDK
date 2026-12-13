@@ -1,0 +1,265 @@
+### YamlMime:ManagedReference
+items:
+- uid: MRX.Reflection.Abstractions.ITypeScanner
+  commentId: T:MRX.Reflection.Abstractions.ITypeScanner
+  id: ITypeScanner
+  parent: MRX.Reflection.Abstractions
+  children:
+  - MRX.Reflection.Abstractions.ITypeScanner.ScanObject``1(System.Func{System.ReadOnlySpan{System.Collections.Generic.KeyValuePair{System.Object,System.Reflection.PropertyInfo}},``0})
+  langs:
+  - csharp
+  - vb
+  name: ITypeScanner
+  nameWithType: ITypeScanner
+  fullName: MRX.Reflection.Abstractions.ITypeScanner
+  type: Interface
+  source:
+    remote:
+      path: src/MRX.Reflection/src/MRX.Reflection/Abstractions/ITypeScanner.cs
+      branch: main
+      repo: https://github.com/Mattia-Re/MRX-SDK.git
+    id: ITypeScanner
+    path: ../src/MRX.Reflection/src/MRX.Reflection/Abstractions/ITypeScanner.cs
+    startLine: 5
+  assemblies:
+  - MRX.Reflection
+  namespace: MRX.Reflection.Abstractions
+  summary: Scans an object graph for properties opted in with <xref href="MRX.Reflection.Attributes.ScannedAttribute" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public interface ITypeScanner
+    content.vb: Public Interface ITypeScanner
+  derivedClasses:
+  - MRX.Reflection.TypeScanner
+- uid: MRX.Reflection.Abstractions.ITypeScanner.ScanObject``1(System.Func{System.ReadOnlySpan{System.Collections.Generic.KeyValuePair{System.Object,System.Reflection.PropertyInfo}},``0})
+  commentId: M:MRX.Reflection.Abstractions.ITypeScanner.ScanObject``1(System.Func{System.ReadOnlySpan{System.Collections.Generic.KeyValuePair{System.Object,System.Reflection.PropertyInfo}},``0})
+  id: ScanObject``1(System.Func{System.ReadOnlySpan{System.Collections.Generic.KeyValuePair{System.Object,System.Reflection.PropertyInfo}},``0})
+  parent: MRX.Reflection.Abstractions.ITypeScanner
+  langs:
+  - csharp
+  - vb
+  name: ScanObject<TResult>(Func<ReadOnlySpan<KeyValuePair<object, PropertyInfo>>, TResult>)
+  nameWithType: ITypeScanner.ScanObject<TResult>(Func<ReadOnlySpan<KeyValuePair<object, PropertyInfo>>, TResult>)
+  fullName: MRX.Reflection.Abstractions.ITypeScanner.ScanObject<TResult>(System.Func<System.ReadOnlySpan<System.Collections.Generic.KeyValuePair<object, System.Reflection.PropertyInfo>>, TResult>)
+  type: Method
+  source:
+    remote:
+      path: src/MRX.Reflection/src/MRX.Reflection/Abstractions/ITypeScanner.cs
+      branch: main
+      repo: https://github.com/Mattia-Re/MRX-SDK.git
+    id: ScanObject
+    path: ../src/MRX.Reflection/src/MRX.Reflection/Abstractions/ITypeScanner.cs
+    startLine: 10
+  assemblies:
+  - MRX.Reflection
+  namespace: MRX.Reflection.Abstractions
+  summary: Scans the object graph and lets <code class="paramref">selector</code> build the result.
+  example: []
+  syntax:
+    content: TResult ScanObject<TResult>(Func<ReadOnlySpan<KeyValuePair<object, PropertyInfo>>, TResult> selector)
+    parameters:
+    - id: selector
+      type: System.Func{System.ReadOnlySpan{System.Collections.Generic.KeyValuePair{System.Object,System.Reflection.PropertyInfo}},{TResult}}
+      description: Receives each scanned property, keyed by the object instance declaring it.
+    typeParameters:
+    - id: TResult
+    return:
+      type: '{TResult}'
+      description: The result of <code class="paramref">selector</code>.
+    content.vb: Function ScanObject(Of TResult)(selector As Func(Of ReadOnlySpan(Of KeyValuePair(Of Object, PropertyInfo)), TResult)) As TResult
+  overload: MRX.Reflection.Abstractions.ITypeScanner.ScanObject*
+  nameWithType.vb: ITypeScanner.ScanObject(Of TResult)(Func(Of ReadOnlySpan(Of KeyValuePair(Of Object, PropertyInfo)), TResult))
+  fullName.vb: MRX.Reflection.Abstractions.ITypeScanner.ScanObject(Of TResult)(System.Func(Of System.ReadOnlySpan(Of System.Collections.Generic.KeyValuePair(Of Object, System.Reflection.PropertyInfo)), TResult))
+  name.vb: ScanObject(Of TResult)(Func(Of ReadOnlySpan(Of KeyValuePair(Of Object, PropertyInfo)), TResult))
+references:
+- uid: MRX.Reflection.Attributes.ScannedAttribute
+  commentId: T:MRX.Reflection.Attributes.ScannedAttribute
+  parent: MRX.Reflection.Attributes
+  href: MRX.Reflection.Attributes.ScannedAttribute.html
+  name: ScannedAttribute
+  nameWithType: ScannedAttribute
+  fullName: MRX.Reflection.Attributes.ScannedAttribute
+- uid: MRX.Reflection.Abstractions
+  commentId: N:MRX.Reflection.Abstractions
+  name: MRX.Reflection.Abstractions
+  nameWithType: MRX.Reflection.Abstractions
+  fullName: MRX.Reflection.Abstractions
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Abstractions
+    name: Abstractions
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Abstractions
+    name: Abstractions
+- uid: MRX.Reflection.Attributes
+  commentId: N:MRX.Reflection.Attributes
+  name: MRX.Reflection.Attributes
+  nameWithType: MRX.Reflection.Attributes
+  fullName: MRX.Reflection.Attributes
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Attributes
+    name: Attributes
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Attributes
+    name: Attributes
+- uid: MRX.Reflection.Abstractions.ITypeScanner.ScanObject*
+  commentId: Overload:MRX.Reflection.Abstractions.ITypeScanner.ScanObject
+  href: MRX.Reflection.Abstractions.ITypeScanner.html#MRX_Reflection_Abstractions_ITypeScanner_ScanObject__1_System_Func_System_ReadOnlySpan_System_Collections_Generic_KeyValuePair_System_Object_System_Reflection_PropertyInfo_____0__
+  name: ScanObject
+  nameWithType: ITypeScanner.ScanObject
+  fullName: MRX.Reflection.Abstractions.ITypeScanner.ScanObject
+- uid: System.Func{System.ReadOnlySpan{System.Collections.Generic.KeyValuePair{System.Object,System.Reflection.PropertyInfo}},{TResult}}
+  commentId: T:System.Func{System.ReadOnlySpan{System.Collections.Generic.KeyValuePair{System.Object,System.Reflection.PropertyInfo}},``0}
+  parent: System
+  definition: System.Func`2
+  href: https://learn.microsoft.com/dotnet/api/system.func-2
+  name: Func<ReadOnlySpan<KeyValuePair<object, PropertyInfo>>, TResult>
+  nameWithType: Func<ReadOnlySpan<KeyValuePair<object, PropertyInfo>>, TResult>
+  fullName: System.Func<System.ReadOnlySpan<System.Collections.Generic.KeyValuePair<object, System.Reflection.PropertyInfo>>, TResult>
+  nameWithType.vb: Func(Of ReadOnlySpan(Of KeyValuePair(Of Object, PropertyInfo)), TResult)
+  fullName.vb: System.Func(Of System.ReadOnlySpan(Of System.Collections.Generic.KeyValuePair(Of Object, System.Reflection.PropertyInfo)), TResult)
+  name.vb: Func(Of ReadOnlySpan(Of KeyValuePair(Of Object, PropertyInfo)), TResult)
+  spec.csharp:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: <
+  - uid: System.ReadOnlySpan`1
+    name: ReadOnlySpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.readonlyspan-1
+  - name: <
+  - uid: System.Collections.Generic.KeyValuePair`2
+    name: KeyValuePair
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2
+  - name: <
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Reflection.PropertyInfo
+    name: PropertyInfo
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.reflection.propertyinfo
+  - name: '>'
+  - name: '>'
+  - name: ','
+  - name: " "
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.ReadOnlySpan`1
+    name: ReadOnlySpan
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.readonlyspan-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.KeyValuePair`2
+    name: KeyValuePair
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Reflection.PropertyInfo
+    name: PropertyInfo
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.reflection.propertyinfo
+  - name: )
+  - name: )
+  - name: ','
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: '{TResult}'
+  commentId: '!:TResult'
+  definition: TResult
+  name: TResult
+  nameWithType: TResult
+  fullName: TResult
+- uid: System.Func`2
+  commentId: T:System.Func`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.func-2
+  name: Func<T, TResult>
+  nameWithType: Func<T, TResult>
+  fullName: System.Func<T, TResult>
+  nameWithType.vb: Func(Of T, TResult)
+  fullName.vb: System.Func(Of T, TResult)
+  name.vb: Func(Of T, TResult)
+  spec.csharp:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: TResult
+  name: TResult
+  nameWithType: TResult
+  fullName: TResult

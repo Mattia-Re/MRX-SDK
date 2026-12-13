@@ -7,12 +7,15 @@ using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.Extensions.Options;
 using Moq;
 using Moq.Protected;
+using MRX.Core.Common.Errors;
 using MRX.Core.Common.ModelBinding;
 using MRX.Json.Abstractions;
 using MRX.Json.Path;
 using MRX.Json.Reflection.Abstractions;
 using MRX.Json.Reflection.PropertyAccess;
 using MRX.Parsing.Reflection;
+using MRX.Reflection;
+using MRX.Reflection.Caching;
 using MRX.UI.ErrorsAutoWiring.Abstractions;
 using MRX.UI.ErrorsAutoWiring.Blazor.Tests.Models;
 using MRX.UI.ErrorsAutoWiring.DependencyInjection;
@@ -106,6 +109,51 @@ public class ProblemDetailsHttpClientDisplayTests
         }
     }
 
+    [Fact]
+    public async Task FailedCall_DisplaysIdentityErrors_OnClaimingFieldsOrAsRootErrors()
+    {
+        // Arrange
+        (SampleRequest body, SampleRequest query, HttpRequestMessage request) = BuildIdenticalRequest();
+
+        var problem = new
+        {
+            type = ErrorTypes.IdentityErrors,
+            status = 400,
+            title = "Bad request",
+            errors = new Dictionary<string, CodedError[]>
+            {
+                ["$"] =
+                [
+                    new CodedError("DuplicateUserName", "The user name is taken"),
+                    new CodedError("ConcurrencyFailure", "The user was modified")
+                ]
+            }
+        };
+
+        ProblemDetailsHttpClient client = CreateSut(problem, disambiguated: null);
+
+        // Only Body is bound, so the claim on the shared model type resolves to a single field
+        DataBindingSources sources = new() { Body = body };
+        EditContext editContext = new(sources);
+
+        // Act
+        await client.SendContextAwareAsync(editContext, request, CancellationToken.None);
+
+        using TestContext ctx = new();
+        IRenderedComponent<ErrorDisplayForm> cut = ctx.RenderComponent<ErrorDisplayForm>(parameters => parameters
+            .Add(p => p.EditContext, editContext)
+            .Add(p => p.Body, body)
+            .Add(p => p.Query, query));
+
+        // Assert
+        Assert.Contains("The user name is taken", cut.Find("#body-obj-data-msg").TextContent);
+        Assert.DoesNotContain("The user was modified", cut.Find("#body-obj-data-msg").TextContent);
+        Assert.Contains("The user was modified", cut.Find("#root-summary").TextContent);
+        Assert.Equal(["The user was modified"],
+            editContext.GetValidationMessages(FieldIdentifier.Create(() => sources.RootError)));
+        Assert.Empty(cut.FindAll("#query-obj-data-msg"));
+    }
+
     private static (SampleRequest Body, SampleRequest Query, HttpRequestMessage Request) BuildIdenticalRequest()
     {
         SampleRequest body = new()
@@ -134,7 +182,7 @@ public class ProblemDetailsHttpClientDisplayTests
         return (body, query, request);
     }
 
-    private static ProblemDetailsHttpClient CreateSut(object? problemBody, bool disambiguated,
+    private static ProblemDetailsHttpClient CreateSut(object? problemBody, bool? disambiguated,
         string contentType = "application/problem+json")
     {
         Mock<HttpMessageHandler> mockHandler = new();
@@ -156,7 +204,8 @@ public class ProblemDetailsHttpClientDisplayTests
                         contentType);
                 }
 
-                res.Headers.Add("X-Disambiguated", disambiguated.ToString());
+                if (disambiguated is not null)
+                    res.Headers.Add("X-Disambiguated", disambiguated.ToString());
 
                 return res;
             });
@@ -176,7 +225,10 @@ public class ProblemDetailsHttpClientDisplayTests
         IModelKeyPathVisitor modelVisitor = new ModelKeyPathVisitor(walkerFactory, accessorProvider);
         IErrorMappingFactory errorMappingFactory = new DefaultErrorMappingFactory(modelVisitor);
 
-        new ProblemDetailsHttpClientOptionsSetup(errorMappingFactory).Configure(options);
+        IErrorMappingFactory identityErrorMappingFactory =
+            new IdentityErrorsMappingFactory(new TypeScannerFactory(new TypeCache()));
+
+        new ProblemDetailsHttpClientOptionsSetup(errorMappingFactory, identityErrorMappingFactory).Configure(options);
 
         return new ProblemDetailsHttpClient(httpClient, Options.Create(options));
     }

@@ -1,0 +1,31 @@
+### YamlMime:ManagedReference
+items:
+- uid: MRX.Reflection.DependencyInjection
+  commentId: N:MRX.Reflection.DependencyInjection
+  id: DependencyInjection
+  parent: MRX.Reflection
+  children:
+  - MRX.Reflection.DependencyInjection.CachingExtensions
+  - MRX.Reflection.DependencyInjection.TypeScannerExtensions
+  langs:
+  - csharp
+  - vb
+  name: MRX.Reflection.DependencyInjection
+  nameWithType: MRX.Reflection.DependencyInjection
+  fullName: MRX.Reflection.DependencyInjection
+  type: Namespace
+  assemblies:
+  - MRX.Reflection
+references:
+- uid: MRX.Reflection.DependencyInjection.CachingExtensions
+  commentId: T:MRX.Reflection.DependencyInjection.CachingExtensions
+  href: MRX.Reflection.DependencyInjection.CachingExtensions.html
+  name: CachingExtensions
+  nameWithType: CachingExtensions
+  fullName: MRX.Reflection.DependencyInjection.CachingExtensions
+- uid: MRX.Reflection.DependencyInjection.TypeScannerExtensions
+  commentId: T:MRX.Reflection.DependencyInjection.TypeScannerExtensions
+  href: MRX.Reflection.DependencyInjection.TypeScannerExtensions.html
+  name: TypeScannerExtensions
+  nameWithType: TypeScannerExtensions
+  fullName: MRX.Reflection.DependencyInjection.TypeScannerExtensions

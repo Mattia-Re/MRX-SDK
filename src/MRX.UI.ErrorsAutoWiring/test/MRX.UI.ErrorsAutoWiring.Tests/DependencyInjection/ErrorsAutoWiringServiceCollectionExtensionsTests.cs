@@ -35,7 +35,9 @@ public class ErrorsAutoWiringServiceCollectionExtensionsTests
         using ServiceProvider provider = services.BuildServiceProvider(validateScopes: true);
 
         // Act
-        IErrorMappingFactory factory = provider.GetRequiredService<IErrorMappingFactory>();
+        IErrorMappingFactory factory =
+            provider.GetRequiredKeyedService<IErrorMappingFactory>(ErrorsAutoWiringDependencyInjectionConstants
+                .ErrorsMappingFactoryKey);
 
         // Assert
         Assert.NotNull(factory);
@@ -109,7 +111,9 @@ public class ErrorsAutoWiringServiceCollectionExtensionsTests
         using ServiceProvider provider = services.BuildServiceProvider(validateScopes: true);
 
         // Act
-        IErrorMappingFactory factory = provider.GetRequiredService<IErrorMappingFactory>();
+        IErrorMappingFactory factory =
+            provider.GetRequiredKeyedService<IErrorMappingFactory>(ErrorsAutoWiringDependencyInjectionConstants
+                .ErrorsMappingFactoryKey);
 
         // Assert
         Assert.NotNull(factory);

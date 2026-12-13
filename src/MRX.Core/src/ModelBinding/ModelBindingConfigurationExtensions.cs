@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using MRX.Core.Common.ModelBinding;
+using MRX.Core.Common.Errors;
 using MRX.Core.ModelBinding.Validation;
 
 namespace MRX.Core.ModelBinding;
@@ -60,7 +61,7 @@ public static class ModelBindingConfigurationExtensions
 
                     return new BadRequestObjectResult(new ProblemDetails
                     {
-                        Type = "/errors/invalid-request",
+                        Type = ErrorTypes.InvalidRequest,
                         Status = StatusCodes.Status400BadRequest,
                         Title = "Bad request",
                         Detail = "One or more validation errors occured",

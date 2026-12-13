@@ -7,6 +7,7 @@ items:
   - MRX.FeatureDiscovery
   - MRX.Json
   - MRX.Parsing.Reflection
+  - MRX.Reflection
   - MRX.UI.ErrorsAutoWiring
   langs:
   - csharp
@@ -35,6 +36,23 @@ references:
   isExternal: true
 - uid: MRX.Json
   isExternal: true
+- uid: MRX.Reflection
+  commentId: N:MRX.Reflection
+  name: MRX.Reflection
+  nameWithType: MRX.Reflection
+  fullName: MRX.Reflection
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
 - uid: MRX.Parsing.Reflection
   commentId: N:MRX.Parsing.Reflection
   name: MRX.Parsing.Reflection

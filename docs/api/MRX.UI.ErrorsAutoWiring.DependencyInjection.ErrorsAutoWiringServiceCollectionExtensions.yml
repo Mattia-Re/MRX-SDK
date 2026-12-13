@@ -19,7 +19,7 @@ items:
       repo: https://github.com/Mattia-Re/MRX-SDK.git
     id: ErrorsAutoWiringServiceCollectionExtensions
     path: ../src/MRX.UI.ErrorsAutoWiring/src/DependencyInjection/ErrorsAutoWiringServiceCollectionExtensions.cs
-    startLine: 14
+    startLine: 15
   assemblies:
   - MRX.UI.ErrorsAutoWiring
   namespace: MRX.UI.ErrorsAutoWiring.DependencyInjection

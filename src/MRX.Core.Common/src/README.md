@@ -1,6 +1,6 @@
 # MRX.Core.Common
 
-Framework-agnostic primitives shared across the MRX SDK (e.g. `CodedError`, feature name constants).
+Framework-agnostic primitives shared across the MRX SDK (e.g. `CodedError`, problem types, feature name constants).
 Has no dependency on the ASP.NET Core shared framework, so it's safe to use from server, client,
 and Blazor WebAssembly projects.
 

@@ -6,7 +6,6 @@ items:
   parent: MRX.Core
   children:
   - MRX.Core.Configuration.MrxConfigurationOptions
-  - MRX.Core.Configuration.ServiceCollectionExtensions
   langs:
   - csharp
   - vb
@@ -23,9 +22,3 @@ references:
   name: MrxConfigurationOptions
   nameWithType: MrxConfigurationOptions
   fullName: MRX.Core.Configuration.MrxConfigurationOptions
-- uid: MRX.Core.Configuration.ServiceCollectionExtensions
-  commentId: T:MRX.Core.Configuration.ServiceCollectionExtensions
-  href: MRX.Core.Configuration.ServiceCollectionExtensions.html
-  name: ServiceCollectionExtensions
-  nameWithType: ServiceCollectionExtensions
-  fullName: MRX.Core.Configuration.ServiceCollectionExtensions

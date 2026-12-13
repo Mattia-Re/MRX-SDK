@@ -7,9 +7,12 @@ items:
   children:
   - MRX.Core.Common
   - MRX.Core.Configuration
+  - MRX.Core.DependencyInjection
+  - MRX.Core.Errors
   - MRX.Core.Features
   - MRX.Core.ModelBinding
   - MRX.Core.ProblemDetailsExtensions
+  - MRX.Core.Routing
   langs:
   - csharp
   - vb
@@ -45,6 +48,52 @@ references:
   - name: .
   - uid: MRX.Core.Configuration
     name: Configuration
+- uid: MRX.Core.DependencyInjection
+  commentId: N:MRX.Core.DependencyInjection
+  name: MRX.Core.DependencyInjection
+  nameWithType: MRX.Core.DependencyInjection
+  fullName: MRX.Core.DependencyInjection
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Core
+    name: Core
+  - name: .
+  - uid: MRX.Core.DependencyInjection
+    name: DependencyInjection
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Core
+    name: Core
+  - name: .
+  - uid: MRX.Core.DependencyInjection
+    name: DependencyInjection
+- uid: MRX.Core.Errors
+  commentId: N:MRX.Core.Errors
+  name: MRX.Core.Errors
+  nameWithType: MRX.Core.Errors
+  fullName: MRX.Core.Errors
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Core
+    name: Core
+  - name: .
+  - uid: MRX.Core.Errors
+    name: Errors
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Core
+    name: Core
+  - name: .
+  - uid: MRX.Core.Errors
+    name: Errors
 - uid: MRX.Core.Features
   commentId: N:MRX.Core.Features
   name: MRX.Core.Features
@@ -91,6 +140,29 @@ references:
   - name: .
   - uid: MRX.Core.ModelBinding
     name: ModelBinding
+- uid: MRX.Core.Routing
+  commentId: N:MRX.Core.Routing
+  name: MRX.Core.Routing
+  nameWithType: MRX.Core.Routing
+  fullName: MRX.Core.Routing
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Core
+    name: Core
+  - name: .
+  - uid: MRX.Core.Routing
+    name: Routing
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Core
+    name: Core
+  - name: .
+  - uid: MRX.Core.Routing
+    name: Routing
 - uid: MRX.Core.ProblemDetailsExtensions
   commentId: T:MRX.Core.ProblemDetailsExtensions
   href: MRX.Core.ProblemDetailsExtensions.html

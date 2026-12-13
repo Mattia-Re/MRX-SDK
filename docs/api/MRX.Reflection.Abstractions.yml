@@ -1,0 +1,86 @@
+### YamlMime:ManagedReference
+items:
+- uid: MRX.Reflection.Abstractions
+  commentId: N:MRX.Reflection.Abstractions
+  id: Abstractions
+  parent: MRX.Reflection
+  children:
+  - MRX.Reflection.Abstractions.Caching
+  - MRX.Reflection.Abstractions.ITypeScanner
+  - MRX.Reflection.Abstractions.ITypeScannerFactory
+  langs:
+  - csharp
+  - vb
+  name: MRX.Reflection.Abstractions
+  nameWithType: MRX.Reflection.Abstractions
+  fullName: MRX.Reflection.Abstractions
+  type: Namespace
+  assemblies:
+  - MRX.Reflection
+references:
+- uid: MRX.Reflection.Abstractions.Caching
+  commentId: N:MRX.Reflection.Abstractions.Caching
+  name: MRX.Reflection.Abstractions.Caching
+  nameWithType: MRX.Reflection.Abstractions.Caching
+  fullName: MRX.Reflection.Abstractions.Caching
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Abstractions
+    name: Abstractions
+  - name: .
+  - uid: MRX.Reflection.Abstractions.Caching
+    name: Caching
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Abstractions
+    name: Abstractions
+  - name: .
+  - uid: MRX.Reflection.Abstractions.Caching
+    name: Caching
+- uid: MRX.Reflection.Abstractions.ITypeScanner
+  commentId: T:MRX.Reflection.Abstractions.ITypeScanner
+  parent: MRX.Reflection.Abstractions
+  href: MRX.Reflection.Abstractions.ITypeScanner.html
+  name: ITypeScanner
+  nameWithType: ITypeScanner
+  fullName: MRX.Reflection.Abstractions.ITypeScanner
+- uid: MRX.Reflection.Abstractions.ITypeScannerFactory
+  commentId: T:MRX.Reflection.Abstractions.ITypeScannerFactory
+  parent: MRX.Reflection.Abstractions
+  href: MRX.Reflection.Abstractions.ITypeScannerFactory.html
+  name: ITypeScannerFactory
+  nameWithType: ITypeScannerFactory
+  fullName: MRX.Reflection.Abstractions.ITypeScannerFactory
+- uid: MRX.Reflection.Abstractions
+  commentId: N:MRX.Reflection.Abstractions
+  name: MRX.Reflection.Abstractions
+  nameWithType: MRX.Reflection.Abstractions
+  fullName: MRX.Reflection.Abstractions
+  spec.csharp:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Abstractions
+    name: Abstractions
+  spec.vb:
+  - uid: MRX
+    name: MRX
+  - name: .
+  - uid: MRX.Reflection
+    name: Reflection
+  - name: .
+  - uid: MRX.Reflection.Abstractions
+    name: Abstractions
