@@ -12,7 +12,6 @@ items:
   - MRX.Core.Features
   - MRX.Core.ModelBinding
   - MRX.Core.ProblemDetailsExtensions
-  - MRX.Core.Routing
   langs:
   - csharp
   - vb
@@ -140,29 +139,6 @@ references:
   - name: .
   - uid: MRX.Core.ModelBinding
     name: ModelBinding
-- uid: MRX.Core.Routing
-  commentId: N:MRX.Core.Routing
-  name: MRX.Core.Routing
-  nameWithType: MRX.Core.Routing
-  fullName: MRX.Core.Routing
-  spec.csharp:
-  - uid: MRX
-    name: MRX
-  - name: .
-  - uid: MRX.Core
-    name: Core
-  - name: .
-  - uid: MRX.Core.Routing
-    name: Routing
-  spec.vb:
-  - uid: MRX
-    name: MRX
-  - name: .
-  - uid: MRX.Core
-    name: Core
-  - name: .
-  - uid: MRX.Core.Routing
-    name: Routing
 - uid: MRX.Core.ProblemDetailsExtensions
   commentId: T:MRX.Core.ProblemDetailsExtensions
   href: MRX.Core.ProblemDetailsExtensions.html

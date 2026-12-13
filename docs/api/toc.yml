@@ -84,29 +84,6 @@ items:
       - uid: MRX.Core.ModelBinding.ModelBindingOptions
         name: ModelBindingOptions
         type: Class
-    - uid: MRX.Core.Routing
-      name: Routing
-      type: Namespace
-      items:
-      - uid: MRX.Core.Routing.Abstractions
-        name: Abstractions
-        type: Namespace
-        items:
-        - uid: MRX.Core.Routing.Abstractions.IExecutionPipelineRecorder
-          name: IExecutionPipelineRecorder
-          type: Interface
-      - uid: MRX.Core.Routing.ExecutionPipelineRecordingMiddleware
-        name: ExecutionPipelineRecordingMiddleware
-        type: Class
-      - uid: MRX.Core.Routing.ReExecuteResult
-        name: ReExecuteResult
-        type: Class
-      - uid: MRX.Core.Routing.ReExecutionTooDeepException
-        name: ReExecutionTooDeepException
-        type: Class
-      - uid: MRX.Core.Routing.RoutingExtensions
-        name: RoutingExtensions
-        type: Class
     - uid: MRX.Core.ProblemDetailsExtensions
       name: ProblemDetailsExtensions
       type: Class

@@ -2,12 +2,12 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Testing;
 using MRX.Core.Common.ModelBinding;
-using MRX.Core.Tests.Setup;
 
 namespace MRX.Core.Tests;
 
-public class CodedErrorsTests(TestFactory factory) : IClassFixture<TestFactory>
+public class CodedErrorsTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
     private readonly HttpClient _client = factory.CreateClient();
 
