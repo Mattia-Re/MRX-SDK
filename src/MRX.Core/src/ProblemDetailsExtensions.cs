@@ -8,11 +8,14 @@ namespace MRX.Core;
 /// </summary>
 public static class ProblemDetailsExtensions
 {
+    // ASP.NET Core writes camelCase names
+    private static readonly JsonSerializerOptions SerializerOptions = new() { PropertyNameCaseInsensitive = true };
+
     extension(ProblemDetails problemDetails)
     {
         /// <summary>
         ///     Attempts to retrieve and deserialize a value from <see cref="ProblemDetails.Extensions" /> by
-        ///     <paramref name="key" />.
+        ///     <paramref name="key" />. Property names are matched case-insensitively.
         /// </summary>
         /// <typeparam name="TValue">The type to deserialize the extension value into.</typeparam>
         /// <param name="key">The extension key to look up.</param>
@@ -33,7 +36,7 @@ public static class ProblemDetailsExtensions
             if (rawValue is not JsonElement jsonElement)
                 throw new InvalidOperationException($"Raw value was not of type {typeof(JsonElement).FullName}.");
 
-            value = jsonElement.Deserialize<TValue>();
+            value = jsonElement.Deserialize<TValue>(SerializerOptions);
             return true;
         }
     }
