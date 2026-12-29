@@ -34,8 +34,8 @@ The extensions are in the `MRX.Core.Errors` namespace.
 
 | Overload | Errors are keyed under |
 | --- | --- |
-| `CodedErrors(params CodedError[] errors)` | `$` ([root-level](root-level-errors.md)) |
-| `CodedErrors(CodedError[] errors, string? type, int? statusCode, string? detail, string? title)` | `$` |
+| `CodedErrors(params IEnumerable<CodedError> errors)` | `$` ([root-level](root-level-errors.md)) |
+| `CodedErrors(IEnumerable<CodedError> errors, string? type, int? statusCode, string? detail, string? title)` | `$` |
 | `CodedErrors(params (string Key, CodedError Error)[] errors)` | the given key of each error |
 | `CodedErrors((string Key, CodedError Error)[] errors, string? type, int? statusCode, string? detail, string? title)` | the given key of each error |
 
@@ -44,7 +44,7 @@ Without fill-ins the response uses **400**, the title **"Bad request"**, the det
 
 ### Overriding the defaults
 
-Use the overloads that take an array and `type`. `type` is required there (pass `null` to keep the
+Use the overloads that take the errors as a collection and `type`. `type` is required there (pass `null` to keep the
 default) so these overloads never compete with the `params` ones; `statusCode`, `detail` and `title`
 are optional:
 

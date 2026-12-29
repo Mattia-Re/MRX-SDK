@@ -30,7 +30,7 @@ public static class CodedErrorsExtensions
         /// </summary>
         /// <param name="errors">The coded errors to return.</param>
         /// <returns>The problem details <see cref="ObjectResult" />.</returns>
-        public ObjectResult CodedErrors(params CodedError[] errors) =>
+        public ObjectResult CodedErrors(params IEnumerable<CodedError> errors) =>
             controller.CodedErrors(RootErrors(errors), null, DefaultStatusCode, DefaultDetail, DefaultTitle);
 
         /// <summary>
@@ -45,7 +45,7 @@ public static class CodedErrorsExtensions
         /// <param name="title">The problem title; defaults to "Bad request".</param>
         /// <returns>The problem details <see cref="ObjectResult" />.</returns>
         public ObjectResult CodedErrors(
-            CodedError[] errors,
+            IEnumerable<CodedError> errors,
             string? type,
             int? statusCode = DefaultStatusCode,
             string? detail = DefaultDetail,
@@ -63,7 +63,7 @@ public static class CodedErrorsExtensions
 
         /// <summary>
         ///     Returns a problem details response where each error is associated to the given key. See
-        ///     <see cref="CodedErrors(ControllerBase, CodedError[], string, int?, string, string)" /> for the other parameters.
+        ///     <see cref="CodedErrors(ControllerBase, IEnumerable{CodedError}, string, int?, string, string)" /> for the other parameters.
         /// </summary>
         /// <param name="errors">The errors to return, each paired with its key. Errors sharing a key are grouped.</param>
         /// <param name="type">The problem type, or <see langword="null" /> for the <c>Problem</c> default. Required so this overload never competes with the <c>params</c> one.</param>
@@ -117,8 +117,8 @@ public static class CodedErrorsExtensions
             .ToDictionary(g => g.Key, g => g.SelectMany(e => e.Value).ToArray());
     }
 
-    private static Dictionary<string, CodedError[]> RootErrors(CodedError[] errors) =>
-        new() { [RootKey] = errors };
+    private static Dictionary<string, CodedError[]> RootErrors(IEnumerable<CodedError> errors) =>
+        new() { [RootKey] = errors.ToArray() };
 
     private static Dictionary<string, CodedError[]> Group((string Key, CodedError Error)[] errors) =>
         errors.GroupBy(e => e.Key).ToDictionary(g => g.Key, g => g.Select(e => e.Error).ToArray());

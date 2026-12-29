@@ -16,6 +16,12 @@ public class CodedErrorsController : ControllerBase
     public IActionResult Custom() =>
         this.CodedErrors([new CodedError("A", "first")], "/errors/custom", 422, "custom detail", "Custom title");
 
+    [HttpGet("/coded-errors/enumerable")]
+    public IActionResult FromEnumerable() => this.CodedErrors(LazyErrors());
+
+    [HttpGet("/coded-errors/enumerable-custom")]
+    public IActionResult FromEnumerableCustom() => this.CodedErrors(LazyErrors(), "/errors/custom", 422);
+
     [HttpGet("/coded-errors/keyed")]
     public IActionResult Keyed() =>
         this.CodedErrors(("name", new CodedError("A", "first")), ("name", new CodedError("B", "second")),
@@ -28,4 +34,10 @@ public class CodedErrorsController : ControllerBase
     [HttpGet("/coded-errors/disambiguate")]
     [Disambiguate]
     public IActionResult Disambiguated() => this.CodedErrors(new CodedError("A", "first"));
+
+    private static IEnumerable<CodedError> LazyErrors()
+    {
+        yield return new CodedError("A", "first");
+        yield return new CodedError("B", "second");
+    }
 }

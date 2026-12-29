@@ -45,6 +45,21 @@ public class CodedErrorsTests(WebApplicationFactory<Program> factory) : IClassFi
     }
 
     [Theory]
+    [InlineData("/coded-errors/enumerable", HttpStatusCode.BadRequest)]
+    [InlineData("/coded-errors/enumerable-custom", HttpStatusCode.UnprocessableEntity)]
+    public async Task Accepts_any_enumerable_of_errors(string url, HttpStatusCode expectedStatus)
+    {
+        HttpResponseMessage res = await _client.GetAsync(url);
+
+        Assert.Equal(expectedStatus, res.StatusCode);
+        ProblemDetails problem = (await res.Content.ReadFromJsonAsync<ProblemDetails>())!;
+        JsonElement raw = (JsonElement)problem.Extensions["errors"]!;
+        Dictionary<string, CodedError[]> errors =
+            raw.Deserialize<Dictionary<string, CodedError[]>>(JsonSerializerOptions.Web)!;
+        Assert.Equal([new CodedError("A", "first"), new CodedError("B", "second")], errors["$"]);
+    }
+
+    [Theory]
     [InlineData("/coded-errors/default", "false")]
     [InlineData("/coded-errors/disambiguate", "true")]
     public async Task Sets_disambiguated_header_required_by_auto_wiring(string url, string expected)
