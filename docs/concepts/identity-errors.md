@@ -45,6 +45,10 @@ the root key:
 
 Passing a successful `IdentityResult` throws an `ArgumentException`.
 
+Outside of a controller, call `result.ThrowIfFailed()` instead: see
+[Throwing Coded Errors](throwing-coded-errors.md). That response has type `/errors/invalid-request`. The
+client places the errors the same way, because it looks at the `$` key and not at the type.
+
 ## Client
 
 Mark the properties that should receive an error with
@@ -107,6 +111,8 @@ public class Credentials
 > A claim is ignored, and its error goes to `RootError`, if the class is not marked `[Scanned]`, or
 > if the property sits inside a collection. An `[IdentityCode]` placed on a nested object property is
 > also ignored: put it on a property inside that object. Only classes can be scanned, not structs.
+
+Any other `$` error is also placed by code, so `[IdentityCode]` can claim your own codes too.
 
 Identity error responses don't need the `X-Disambiguated` header, because the root key never carries a
 binding source prefix.

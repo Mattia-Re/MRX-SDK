@@ -38,13 +38,12 @@ Because a `$` key can't be resolved to a field, it's handled as a special case e
 processed, rather than flowing through the same node/leaf resolution as every other key:
 
 - On the client, [`ProblemDetailsHttpClient`](xref:MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClient)
-  checks for a `$` entry in the response's errors **before** handing the rest off to the
-  configured `IErrorMappingFactory`, and adds any errors found there directly to
+  separates the `$` errors from the rest and hands them to the identity `IErrorMappingFactory`, which
+  places each one on the fields claiming its code (see [Identity errors](identity-errors.md)). Errors
+  that no field claims go to
   [`DataBindingSources.RootError`](xref:MRX.UI.ErrorsAutoWiring.Http.DataBindingSources) — a
   dedicated string property meant to hold "an error that is not assignable to any more specific
   parameter."
-- [Identity errors](identity-errors.md) are the exception: they are all sent under `$`, so their factory
-  places each one, on the fields claiming it or on `RootError`.
 - [`DefaultErrorMappingFactory`](xref:MRX.UI.ErrorsAutoWiring.Wiring.DefaultErrorMappingFactory)
   explicitly excludes `$` when grouping keys by binding source while disambiguation is enabled,
   since it has no binding-source prefix to strip. When disambiguation is disabled, a `$` key would
@@ -62,4 +61,5 @@ for exactly how it's populated.
 because one of its path tokens can't be resolved at all.
 
 To raise a root-level error (or any other coded error) from your own controller code, see
-[Returning Coded Errors From Controllers](returning-coded-errors.md).
+[Returning Coded Errors From Controllers](returning-coded-errors.md). To raise one from any other code,
+see [Throwing Coded Errors](throwing-coded-errors.md).

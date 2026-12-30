@@ -1,7 +1,6 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.Extensions.Options;
-using MRX.Core.Common.Errors;
 using MRX.Core.Common.ModelBinding;
 using MRX.UI.ErrorsAutoWiring.Http.Interop;
 
@@ -48,19 +47,22 @@ public class ProblemDetailsHttpClient(HttpClient httpClient, IOptions<ProblemDet
         {
             ValidationMessageStore msgStore = new(editContext);
 
-            // Identity errors are all sent under the root key, so their factory decides which of them are root errors
-            bool isIdentityProblem = problem.Type == ErrorTypes.IdentityErrors;
+            // Root errors are placed by code, falling back to RootError; every other error is placed by its key
+            Dictionary<string, CodedError[]> rootErrors = problem.Errors
+                .Where(e => e.Key == "$").ToDictionary(e => e.Key, e => e.Value);
+            Dictionary<string, CodedError[]> keyedErrors = problem.Errors
+                .Where(e => e.Key != "$").ToDictionary(e => e.Key, e => e.Value);
 
-            // Add root ($) errors if any
-            if (!isIdentityProblem && problem.Errors.TryGetValue("$", out CodedError[]? errors))
-                foreach (CodedError err in errors)
-                    msgStore.Add(FieldIdentifier.Create(() => sources.RootError), err.Description);
+            IEnumerable<KeyValuePair<FieldIdentifier, List<CodedError>>> errorMap = [];
 
-            // Map the error keys to field identifiers and then add their errors
-            // The root key is never disambiguated, so identity error responses don't carry the X-Disambiguated header
-            Dictionary<FieldIdentifier, List<CodedError>> errorMap = isIdentityProblem
-                ? _options.IdentityErrorMappingFactory(editContext, problem.Errors, false)
-                : _options.ErrorMappingFactory(editContext, problem.Errors, GetDisambiguatedHeaderValueOrThrow(res));
+            // The root key is never disambiguated, so responses with only root errors don't need the X-Disambiguated header
+            if (rootErrors.Count > 0)
+                errorMap = _options.IdentityErrorMappingFactory(editContext, rootErrors, false);
+
+            if (keyedErrors.Count > 0)
+                errorMap = errorMap.Concat(_options.ErrorMappingFactory(
+                    editContext, keyedErrors, GetDisambiguatedHeaderValueOrThrow(res)));
+
             foreach ((FieldIdentifier fi, List<CodedError> fieldErrors) in errorMap)
             {
                 msgStore.Add(fi, fieldErrors.Select(e => e.Description));

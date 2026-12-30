@@ -88,7 +88,7 @@ public class ProblemDetailsHttpClientTests
             title = "Validation failed",
             errors = new Dictionary<string, CodedError[]>
             {
-                { "$", [new CodedError("InvalidValue", "Resource is immutable")] }
+                { "email", [new CodedError("InvalidValue", "This value is not accepted")] }
             }
         };
 
@@ -135,6 +135,49 @@ public class ProblemDetailsHttpClientTests
 
         // Assert
         Assert.Equal(["The email is duplicate."],
+            editContext.GetValidationMessages(FieldIdentifier.Create(() => model.Email)));
+        Assert.Equal(["The user was modified."],
+            editContext.GetValidationMessages(FieldIdentifier.Create(() => sources.RootError)));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task SendContextAwareAsync_MapsRootErrorsByCode_AndKeyedErrorsByPath(bool disambiguated)
+    {
+        // Arrange
+        var problem = new
+        {
+            type = ErrorTypes.InvalidRequest,
+            status = 400,
+            title = "Bad request",
+            errors = new Dictionary<string, CodedError[]>
+            {
+                {
+                    "$",
+                    [
+                        new CodedError("DuplicateEmail", "The email is duplicate."),
+                        new CodedError("ConcurrencyFailure", "The user was modified.")
+                    ]
+                },
+                {
+                    ResolveKeyFormat("email", "body", disambiguated),
+                    [new CodedError("InvalidValue", "This value is not accepted")]
+                }
+            }
+        };
+
+        ProblemDetailsHttpClient client = CreateSut(problem, disambiguated);
+        IdentityModel model = new() { Email = "duplicate@example.com" };
+        DataBindingSources sources = new() { Body = model };
+        EditContext editContext = new(sources);
+        HttpRequestMessage req = new(HttpMethod.Post, "/mixed-errors");
+
+        // Act
+        await client.SendContextAwareAsync(editContext, req, CancellationToken.None);
+
+        // Assert
+        Assert.Equal(["The email is duplicate.", "This value is not accepted"],
             editContext.GetValidationMessages(FieldIdentifier.Create(() => model.Email)));
         Assert.Equal(["The user was modified."],
             editContext.GetValidationMessages(FieldIdentifier.Create(() => sources.RootError)));
