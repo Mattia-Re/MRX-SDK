@@ -38,7 +38,7 @@ Because a `$` key can't be resolved to a field, it's handled as a special case e
 processed, rather than flowing through the same node/leaf resolution as every other key:
 
 - On the client, [`ProblemDetailsHttpClient`](xref:MRX.UI.ErrorsAutoWiring.Http.ProblemDetailsHttpClient)
-  separates the `$` errors from the rest and hands them to the identity `IErrorMappingFactory`, which
+  separates the `$` errors from the rest and hands them to the root errors `IErrorMappingFactory`, which
   places each one on the fields claiming its code (see [Identity errors](identity-errors.md)). Errors
   that no field claims go to
   [`DataBindingSources.RootError`](xref:MRX.UI.ErrorsAutoWiring.Http.DataBindingSources) — a

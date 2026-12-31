@@ -9,7 +9,7 @@ for each error, based on its key:
 
 | Error key | Factory | Service key |
 | --- | --- | --- |
-| `$` | [`IdentityErrorsMappingFactory`](xref:MRX.UI.ErrorsAutoWiring.Wiring.IdentityErrorsMappingFactory) | `IdentityErrorsMappingFactoryKey` |
+| `$` | [`RootErrorsMappingFactory`](xref:MRX.UI.ErrorsAutoWiring.Wiring.RootErrorsMappingFactory) | `RootErrorsMappingFactoryKey` |
 | Any other | [`DefaultErrorMappingFactory`](xref:MRX.UI.ErrorsAutoWiring.Wiring.DefaultErrorMappingFactory) | `ErrorsMappingFactoryKey` |
 
 The keys are constants on
@@ -29,14 +29,16 @@ builder.Services.AddKeyedTransient<IErrorMappingFactory, MyErrorMappingFactory>(
 `CreateErrorFieldMap` receives the `EditContext`, the errors by key, and whether those keys are
 [disambiguated](disambiguation.md). It returns the errors of each `FieldIdentifier`.
 
-All [root-level errors](root-level-errors.md) go to the identity factory, including the ones that belong
+All [root-level errors](root-level-errors.md) go to the root errors factory, including the ones that belong
 on `RootError`. The default factory only receives the other keys.
 
 ## Upgrading from 1.0.0-rc6
 
 - The factory is chosen by error key instead of problem type, so one response can mix both kinds of
   errors.
-- A replaced identity factory now receives every `$` error, not only those of type
+- `IdentityErrorsMappingFactory`, `IdentityErrorsMappingFactoryKey` and the `IdentityErrorMappingFactory` option
+  are now `RootErrorsMappingFactory`, `RootErrorsMappingFactoryKey` and `RootErrorMappingFactory`.
+- A replaced root errors factory now receives every `$` error, not only those of type
   `/errors/identity-errors`, and must place unclaimed ones on `RootError`.
 - `[IdentityCode]` is now `[ErrorCode]`, and claims any `$` error with a matching code.
 - The `X-Disambiguated` header is only required when the response has keyed errors.

@@ -8,10 +8,10 @@ using MRX.UI.ErrorsAutoWiring.Http;
 
 namespace MRX.UI.ErrorsAutoWiring.Wiring;
 
-/// <summary><see cref="IErrorMappingFactory"/> implementation which places each identity error on the properties claiming its code with
+/// <summary><see cref="IErrorMappingFactory"/> implementation which places each root (<c>$</c>) error on the properties claiming its code with
 /// <see cref="ErrorCodeAttribute"/>, or on <see cref="DataBindingSources.RootError"/> if no property claims it.</summary>
 /// <param name="scannerFactory">Creates the scanners used to find the claiming properties.</param>
-public class IdentityErrorsMappingFactory(ITypeScannerFactory scannerFactory) : IErrorMappingFactory
+public class RootErrorsMappingFactory(ITypeScannerFactory scannerFactory) : IErrorMappingFactory
 {
     private readonly Dictionary<Type, Dictionary<FieldIdentifier, ErrorCodeAttribute[]>> _typeBindsCache = [];
     
@@ -33,7 +33,7 @@ public class IdentityErrorsMappingFactory(ITypeScannerFactory scannerFactory) : 
 
         foreach (object src in sources.OfType<object>())
         {
-            // Grab all properties that are bound to an identity error and create the map
+            // Grab all properties that are bound to an error code and create the map
             ITypeScanner sc = scannerFactory.Create(src);
             sc.ScanObject(infoSpan =>
             {

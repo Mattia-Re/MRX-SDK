@@ -234,10 +234,10 @@ public class ProblemDetailsHttpClientTests
         ]);
         IModelKeyPathVisitor modelVisitor = new ModelKeyPathVisitor(walkerFactory, accessorProvider);
         IErrorMappingFactory errorMappingFactory = new DefaultErrorMappingFactory(modelVisitor);
-        IErrorMappingFactory identityErrorMappingFactory =
-            new IdentityErrorsMappingFactory(new TypeScannerFactory(new TypeCache()));
+        IErrorMappingFactory rootErrorMappingFactory =
+            new RootErrorsMappingFactory(new TypeScannerFactory(new TypeCache()));
 
-        new ProblemDetailsHttpClientOptionsSetup(errorMappingFactory, identityErrorMappingFactory).Configure(options);
+        new ProblemDetailsHttpClientOptionsSetup(errorMappingFactory, rootErrorMappingFactory).Configure(options);
 
         return new ProblemDetailsHttpClient(httpClient, Options.Create(options));
     }

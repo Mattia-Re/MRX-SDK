@@ -21,7 +21,7 @@ public class ProblemDetailsHttpClientOptions
 
     /// <summary>
     /// The factory delegate used to map keyed coded errors onto model fields. Root (<c>$</c>) errors go to
-    /// <see cref="IdentityErrorMappingFactory"/> instead. Cannot be set to <see langword="null"/>.
+    /// <see cref="RootErrorMappingFactory"/> instead. Cannot be set to <see langword="null"/>.
     /// </summary>
     /// <exception cref="ArgumentNullException">Thrown when set to <see langword="null"/>.</exception>
     public ErrorMappingFactoryHandler ErrorMappingFactory
@@ -35,7 +35,7 @@ public class ProblemDetailsHttpClientOptions
     /// Cannot be set to <see langword="null"/>.
     /// </summary>
     /// <exception cref="ArgumentNullException">Thrown when set to <see langword="null"/>.</exception>
-    public ErrorMappingFactoryHandler IdentityErrorMappingFactory
+    public ErrorMappingFactoryHandler RootErrorMappingFactory
     {
         get;
         set => field = value ?? throw new ArgumentNullException(nameof(value));

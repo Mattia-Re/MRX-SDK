@@ -57,7 +57,7 @@ public class ProblemDetailsHttpClient(HttpClient httpClient, IOptions<ProblemDet
 
             // The root key is never disambiguated, so responses with only root errors don't need the X-Disambiguated header
             if (rootErrors.Count > 0)
-                errorMap = _options.IdentityErrorMappingFactory(editContext, rootErrors, false);
+                errorMap = _options.RootErrorMappingFactory(editContext, rootErrors, false);
 
             if (keyedErrors.Count > 0)
                 errorMap = errorMap.Concat(_options.ErrorMappingFactory(
