@@ -28,6 +28,8 @@ clients that want to:
 - **`MRX.Core.Common`** holds the types shared between server and client (`CodedError`, the problem
   types, well-known feature names), with no dependency on the ASP.NET Core shared framework, so it can be referenced
   from Blazor WebAssembly projects too.
+- **`MRX.Core.Identity`** converts ASP.NET Core Identity errors to `CodedError`, or throws them, in any
+  application layer. See [Identity Errors](concepts/identity-errors.md).
 - **`MRX.UI.ErrorsAutoWiring`** is the client-side counterpart: it reads the `errors` extension off
   an HTTP response and, using [`MRX.Json`](https://github.com/Mattia-Re/MRX-SDK) and
   [`MRX.Json.Reflection`](https://github.com/Mattia-Re/MRX-SDK) to walk each JSON path back onto

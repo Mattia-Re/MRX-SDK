@@ -8,15 +8,15 @@ using Moq;
 using Moq.Protected;
 using MRX.Core.Common.Errors;
 using MRX.Core.Common.ModelBinding;
-using MRX.Reflection;
-using MRX.Reflection.Attributes;
-using MRX.Reflection.Caching;
 using MRX.Core.TestHost.Controllers;
 using MRX.Json.Abstractions;
 using MRX.Json.Path;
 using MRX.Json.Reflection.Abstractions;
 using MRX.Json.Reflection.PropertyAccess;
 using MRX.Parsing.Reflection;
+using MRX.Reflection;
+using MRX.Reflection.Attributes;
+using MRX.Reflection.Caching;
 using MRX.UI.ErrorsAutoWiring.Abstractions;
 using MRX.UI.ErrorsAutoWiring.DependencyInjection;
 using MRX.UI.ErrorsAutoWiring.Http;
@@ -78,7 +78,8 @@ public class ProblemDetailsHttpClientTests
     [InlineData(null)]
     [InlineData("true", "false")]
     [InlineData("maybe")]
-    public async Task SendContextAwareAsync_Throws_WhenDisambiguatedHeaderIsMissingOrInvalid(params string[]? headerValues)
+    public async Task SendContextAwareAsync_Throws_WhenDisambiguatedHeaderIsMissingOrInvalid(
+        params string[]? headerValues)
     {
         // Arrange
         var problem = new
@@ -109,7 +110,7 @@ public class ProblemDetailsHttpClientTests
         // Arrange
         var problem = new
         {
-            type = ErrorTypes.IdentityErrors,
+            type = ErrorTypes.InvalidRequest,
             status = 400,
             title = "Bad request",
             errors = new Dictionary<string, CodedError[]>
@@ -186,8 +187,7 @@ public class ProblemDetailsHttpClientTests
     [Scanned]
     private class IdentityModel
     {
-        [Scanned, ErrorCode("DuplicateEmail")]
-        public string Email { get; set; } = string.Empty;
+        [Scanned, ErrorCode("DuplicateEmail")] public string Email { get; set; } = string.Empty;
     }
 
     private static ProblemDetailsHttpClient CreateSut(object? body, bool disambiguated,

@@ -14,7 +14,7 @@ public class TimeoutExceptionHandler : IExceptionHandler
         if (exception is not TimeoutException) return false;
 
         await httpContext.WriteCodedErrorsAsync(
-            new CodedErrorsException(new CodedError("Timeout", "Try again.")) { StatusCode = 503 }, cancellationToken);
+            new CodedErrorsException(503, new CodedError("Timeout", "Try again.")), cancellationToken);
         return true;
     }
 }

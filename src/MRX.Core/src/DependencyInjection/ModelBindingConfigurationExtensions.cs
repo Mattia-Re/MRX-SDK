@@ -3,11 +3,13 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using MRX.Core.Common.ModelBinding;
 using MRX.Core.Common.Errors;
+using MRX.Core.Common.ModelBinding;
+using MRX.Core.Errors;
+using MRX.Core.ModelBinding;
 using MRX.Core.ModelBinding.Validation;
 
-namespace MRX.Core.ModelBinding;
+namespace MRX.Core.DependencyInjection;
 
 /// <summary>
 ///     Provides extension methods for configuring ADR-001 compliant model binding validation on an
@@ -21,20 +23,25 @@ public static class ModelBindingConfigurationExtensions
         ///     Configures ADR-001 compliant model binding validation using default options.
         /// </summary>
         /// <returns>The same <see cref="IServiceCollection" /> so that calls can be chained.</returns>
-        public IServiceCollection ConfigureMrxModelBindingValidation()
+        public IServiceCollection AddMrxModelBindingValidation()
         {
-            return services.ConfigureMrxModelBindingValidation(_ => { });
+            return services.AddMrxModelBindingValidation(_ => { });
         }
 
         /// <summary>
         ///     Configures ADR-001 compliant model binding validation: replaces the default <see cref="IObjectModelValidator" />
         ///     with <see cref="MrxObjectModelValidator" /> and installs an <see cref="ApiBehaviorOptions.InvalidModelStateResponseFactory" />
-        ///     that converts validation errors into <see cref="CodedError" /> instances.
+        ///     that converts validation errors into <see cref="CodedError" /> instances. Also registers the controller
+        ///     services, so it can be called before or after <c>AddControllers</c>.
         /// </summary>
         /// <param name="configureOptions">A delegate used to configure the <see cref="ModelBindingOptions" />.</param>
         /// <returns>The same <see cref="IServiceCollection" /> so that calls can be chained.</returns>
-        public IServiceCollection ConfigureMrxModelBindingValidation(Action<ModelBindingOptions> configureOptions)
+        public IServiceCollection AddMrxModelBindingValidation(Action<ModelBindingOptions> configureOptions)
         {
+            // AddControllers sets its own InvalidModelStateResponseFactory, so it must run before the one below is
+            // configured. Calling it again later has no effect on it
+            services.AddControllers();
+
             // Setup options
             services.Configure(configureOptions);
 
@@ -63,11 +70,11 @@ public static class ModelBindingConfigurationExtensions
                     {
                         Type = ErrorTypes.InvalidRequest,
                         Status = StatusCodes.Status400BadRequest,
-                        Title = "Bad request",
-                        Detail = "One or more validation errors occured",
+                        Title = CodedErrorsFormat.DefaultTitle(StatusCodes.Status400BadRequest),
+                        Detail = CodedErrorsFormat.ValidationDetail,
                         Extensions = new Dictionary<string, object?>
                         {
-                            { "errors", errors }
+                            { CodedErrorsProtocol.ErrorsExtension, errors }
                         }
                     });
                 };

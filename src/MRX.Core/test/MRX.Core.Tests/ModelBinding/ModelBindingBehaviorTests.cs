@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.WebUtilities;
+using MRX.Core.Common.Errors;
 using MRX.Core.Common.ModelBinding;
 
 namespace MRX.Core.Tests.ModelBinding;
@@ -66,6 +67,21 @@ public class ModelBindingBehaviorTests(WebApplicationFactory<Program> factory)
         Assert.Single(errors["BODY.ID"]);
         Assert.Single(errors["QUERY.ID"]);
         Assert.Single(errors["QUERY.OBJ.NUM"]);
+    }
+
+    [Fact]
+    public async Task InvalidRequestJson_ReturnsTheSameTypeAndTitleAsOtherCodedErrors()
+    {
+        // Arrange
+        (StringContent body, string url) = GetRequestComponents("/no-disambiguate");
+
+        // Act
+        HttpResponseMessage response = await _httpClient.PostAsync(url, body);
+
+        // Assert
+        ProblemDetails problem = (await response.Content.ReadFromJsonAsync<ProblemDetails>())!;
+        Assert.Equal(ErrorTypes.InvalidRequest, problem.Type);
+        Assert.Equal("Bad Request", problem.Title);
     }
 
     private static (StringContent body, string url) GetRequestComponents(string baseUrl)

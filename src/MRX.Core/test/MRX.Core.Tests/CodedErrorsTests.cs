@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Testing;
+using MRX.Core.Common.Errors;
 using MRX.Core.Common.ModelBinding;
 
 namespace MRX.Core.Tests;
@@ -18,7 +19,8 @@ public class CodedErrorsTests(WebApplicationFactory<Program> factory) : IClassFi
 
         Assert.Equal(HttpStatusCode.BadRequest, res.StatusCode);
         ProblemDetails problem = (await res.Content.ReadFromJsonAsync<ProblemDetails>())!;
-        Assert.Equal("Bad request", problem.Title);
+        Assert.Equal("Bad Request", problem.Title);
+        Assert.Equal(ErrorTypes.InvalidRequest, problem.Type);
         Assert.Equal(400, problem.Status);
 
         // Must be readable the same way the auto wiring client reads it
@@ -59,6 +61,15 @@ public class CodedErrorsTests(WebApplicationFactory<Program> factory) : IClassFi
         Assert.Equal([new CodedError("A", "first"), new CodedError("B", "second")], errors["$"]);
     }
 
+    [Fact]
+    public async Task Title_defaults_to_the_phrase_of_the_status_code()
+    {
+        HttpResponseMessage res = await _client.GetAsync("/coded-errors/enumerable-custom");
+        ProblemDetails problem = (await res.Content.ReadFromJsonAsync<ProblemDetails>())!;
+
+        Assert.Equal("Unprocessable Entity", problem.Title);
+    }
+
     [Theory]
     [InlineData("/coded-errors/default", "false")]
     [InlineData("/coded-errors/disambiguate", "true")]
@@ -94,6 +105,7 @@ public class CodedErrorsTests(WebApplicationFactory<Program> factory) : IClassFi
         Assert.Equal(HttpStatusCode.Conflict, res.StatusCode);
         ProblemDetails problem = (await res.Content.ReadFromJsonAsync<ProblemDetails>())!;
         Assert.Equal("Keyed title", problem.Title);
+        Assert.Equal(ErrorTypes.InvalidRequest, problem.Type);
         Assert.Contains("NAME", ((JsonElement)problem.Extensions["errors"]!).EnumerateObject().Select(p => p.Name));
     }
 }

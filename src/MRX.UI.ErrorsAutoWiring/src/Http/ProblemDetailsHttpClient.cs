@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.Extensions.Options;
+using MRX.Core.Common.Errors;
 using MRX.Core.Common.ModelBinding;
 using MRX.UI.ErrorsAutoWiring.Http.Interop;
 
@@ -49,9 +50,9 @@ public class ProblemDetailsHttpClient(HttpClient httpClient, IOptions<ProblemDet
 
             // Root errors are placed by code, falling back to RootError; every other error is placed by its key
             Dictionary<string, CodedError[]> rootErrors = problem.Errors
-                .Where(e => e.Key == "$").ToDictionary(e => e.Key, e => e.Value);
+                .Where(e => e.Key == CodedErrorsProtocol.RootKey).ToDictionary(e => e.Key, e => e.Value);
             Dictionary<string, CodedError[]> keyedErrors = problem.Errors
-                .Where(e => e.Key != "$").ToDictionary(e => e.Key, e => e.Value);
+                .Where(e => e.Key != CodedErrorsProtocol.RootKey).ToDictionary(e => e.Key, e => e.Value);
 
             IEnumerable<KeyValuePair<FieldIdentifier, List<CodedError>>> errorMap = [];
 
@@ -97,7 +98,8 @@ public class ProblemDetailsHttpClient(HttpClient httpClient, IOptions<ProblemDet
     /// <exception cref="InvalidOperationException">Thrown when the header is missing or does not hold a single boolean value.</exception>
     private static bool GetDisambiguatedHeaderValueOrThrow(HttpResponseMessage response)
     {
-        if (response.Headers.TryGetValues("X-Disambiguated", out IEnumerable<string>? valuesEnumerable))
+        if (response.Headers.TryGetValues(CodedErrorsProtocol.DisambiguatedHeader,
+                out IEnumerable<string>? valuesEnumerable))
         {
             string[] values = [.. valuesEnumerable];
             if (values.Length == 1 && bool.TryParse(values[0], out bool disambiguated))
@@ -105,7 +107,7 @@ public class ProblemDetailsHttpClient(HttpClient httpClient, IOptions<ProblemDet
         }
 
         throw new InvalidOperationException(
-            $"{nameof(ProblemDetailsHttpClient)} requires the X-Disambiguated header to be set in HTTP responses and hold a single boolean value");
+            $"{nameof(ProblemDetailsHttpClient)} requires the {CodedErrorsProtocol.DisambiguatedHeader} header to be set in HTTP responses and hold a single boolean value");
     }
 
     /// <summary>
@@ -135,7 +137,8 @@ public class ProblemDetailsHttpClient(HttpClient httpClient, IOptions<ProblemDet
             {
                 // If the error response included an "errors" extension that is compatible with MRX coded errors
                 // upgrade the generic ex to attach the errors.
-                if (ex.TryGetExtension("errors", out Dictionary<string, CodedError[]>? errors))
+                if (ex.TryGetExtension(CodedErrorsProtocol.ErrorsExtension,
+                        out Dictionary<string, CodedError[]>? errors))
                 {
                     ex = new HttpCodedErrorsProblemDetailsException
                     {

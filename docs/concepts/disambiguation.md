@@ -3,7 +3,7 @@
 ## What it is
 
 By default, the `IObjectModelValidator` installed by
-[`ConfigureMrxModelBindingValidation`](xref:MRX.Core.ModelBinding.ModelBindingConfigurationExtensions)
+[`AddMrxModelBindingValidation`](xref:MRX.Core.DependencyInjection.ModelBindingConfigurationExtensions)
 re-keys every validation error as a JSON path relative to the model it was raised on — for example
 `id` for a property named `id`, regardless of whether that property came from the route, the query
 string, or the request body. This is enough as long as no two binding sources on the same endpoint

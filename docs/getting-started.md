@@ -14,7 +14,7 @@ dotnet add package MRX.Core
 Then, in `Program.cs`, opt in to the MRX validation pipeline:
 
 ```csharp
-builder.Services.ConfigureMrxModelBindingValidation();
+builder.Services.AddMrxModelBindingValidation();
 ```
 
 This replaces the default `IObjectModelValidator` with one that re-keys validation errors as
@@ -25,7 +25,7 @@ on the `ProblemDetails` response, instead of the default free-text `ModelState` 
 You can customize the casing applied to error keys:
 
 ```csharp
-builder.Services.ConfigureMrxModelBindingValidation(options =>
+builder.Services.AddMrxModelBindingValidation(options =>
 {
     options.ErrorKeyNamingPolicy = JsonNamingPolicy.SnakeCaseLower;
 });

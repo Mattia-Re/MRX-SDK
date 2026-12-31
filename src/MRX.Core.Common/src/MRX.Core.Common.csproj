@@ -6,7 +6,7 @@
         <Nullable>enable</Nullable>
 
         <IsPackable>true</IsPackable>
-        <Version>1.0.0-rc5</Version>
+        <Version>1.0.0-rc6</Version>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <Description>Framework-agnostic primitives shared across the MRX SDK, safe to use from server, client, and Blazor WebAssembly projects.</Description>
         <PackageTags>mrx;shared;blazor-wasm</PackageTags>
@@ -15,6 +15,10 @@
 
     <ItemGroup>
         <None Include="README.md" Pack="true" PackagePath=""/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="MRX.Core"/>
     </ItemGroup>
 
 </Project>

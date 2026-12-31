@@ -1,8 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using MRX.Core.Common.Errors;
-using MRX.Core.Common.ModelBinding;
 
-namespace MRX.Core.Errors;
+namespace MRX.Core.Identity;
 
 /// <summary>
 ///     Provides <see cref="IdentityResult" /> extensions for failing a request with ASP.NET Core Identity errors.
@@ -16,7 +15,7 @@ public static class IdentityResultExtensions
         public void ThrowIfFailed()
         {
             if (!result.Succeeded)
-                throw new CodedErrorsException(result.Errors.Select(e => new CodedError(e.Code, e.Description)));
+                throw new CodedErrorsException(result.ToCodedErrors());
         }
     }
 }
