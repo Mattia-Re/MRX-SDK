@@ -9,11 +9,11 @@ using MRX.UI.ErrorsAutoWiring.Http;
 namespace MRX.UI.ErrorsAutoWiring.Wiring;
 
 /// <summary><see cref="IErrorMappingFactory"/> implementation which places each identity error on the properties claiming its code with
-/// <see cref="IdentityCodeAttribute"/>, or on <see cref="DataBindingSources.RootError"/> if no property claims it.</summary>
+/// <see cref="ErrorCodeAttribute"/>, or on <see cref="DataBindingSources.RootError"/> if no property claims it.</summary>
 /// <param name="scannerFactory">Creates the scanners used to find the claiming properties.</param>
 public class IdentityErrorsMappingFactory(ITypeScannerFactory scannerFactory) : IErrorMappingFactory
 {
-    private readonly Dictionary<Type, Dictionary<FieldIdentifier, IdentityCodeAttribute[]>> _typeBindsCache = [];
+    private readonly Dictionary<Type, Dictionary<FieldIdentifier, ErrorCodeAttribute[]>> _typeBindsCache = [];
     
     /// <inheritdoc />
     /// <remarks>Error keys and <paramref name="disambiguated"/> are ignored: only the error codes are used.</remarks>
@@ -41,7 +41,7 @@ public class IdentityErrorsMappingFactory(ITypeScannerFactory scannerFactory) : 
                 {
                     List<CodedError> matched = [];
 
-                    foreach (IdentityCodeAttribute attr in info.GetCustomAttributes<IdentityCodeAttribute>())
+                    foreach (ErrorCodeAttribute attr in info.GetCustomAttributes<ErrorCodeAttribute>())
                     {
                         matched.AddRange(errorsByCode[attr.Code]);
                         claimedCodes.Add(attr.Code);

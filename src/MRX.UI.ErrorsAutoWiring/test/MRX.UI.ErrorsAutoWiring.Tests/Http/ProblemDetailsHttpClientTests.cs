@@ -186,7 +186,7 @@ public class ProblemDetailsHttpClientTests
     [Scanned]
     private class IdentityModel
     {
-        [Scanned, IdentityCode("DuplicateEmail")]
+        [Scanned, ErrorCode("DuplicateEmail")]
         public string Email { get; set; } = string.Empty;
     }
 

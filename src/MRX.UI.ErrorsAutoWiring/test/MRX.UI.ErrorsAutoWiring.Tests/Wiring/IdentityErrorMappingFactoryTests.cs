@@ -11,18 +11,18 @@ namespace MRX.UI.ErrorsAutoWiring.Tests.Wiring;
 
 [Scanned]
 public record SimpleTestUser(
-    [property: IdentityCode("DuplicateEmail"), Scanned] string Email
+    [property: ErrorCode("DuplicateEmail"), Scanned] string Email
 );
 
 [Scanned]
 public record ComplexTestUser(
     [property: Scanned] SimpleTestUser SimpleUser,
-    [property: IdentityCode("DuplicateEmail"), Scanned] int Age
+    [property: ErrorCode("DuplicateEmail"), Scanned] int Age
 );
 
 [Scanned]
 public record PasswordTestUser(
-    [property: IdentityCode("PasswordTooShort"), IdentityCode("PasswordRequiresDigit")] string Password
+    [property: ErrorCode("PasswordTooShort"), ErrorCode("PasswordRequiresDigit")] string Password
 );
 
 public class IdentityErrorMappingFactoryTests

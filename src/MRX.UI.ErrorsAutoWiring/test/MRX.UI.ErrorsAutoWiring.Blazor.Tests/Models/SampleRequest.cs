@@ -17,7 +17,7 @@ public class SampleRequest
 [Scanned]
 public class SampleObj
 {
-    [IdentityCode("DuplicateUserName")]
+    [ErrorCode("DuplicateUserName")]
     public string? Data { get; set; }
 
     public List<SampleCar> Cars { get; set; } = [new()];

@@ -38,7 +38,7 @@ on `RootError`. The default factory only receives the other keys.
   errors.
 - A replaced identity factory now receives every `$` error, not only those of type
   `/errors/identity-errors`, and must place unclaimed ones on `RootError`.
-- `[IdentityCode]` claims any `$` error with a matching code.
+- `[IdentityCode]` is now `[ErrorCode]`, and claims any `$` error with a matching code.
 - The `X-Disambiguated` header is only required when the response has keyed errors.
 
 ## Upgrading from 1.0.0-rc5
