@@ -88,7 +88,7 @@ public class ProblemDetailsHttpClientTests
             title = "Validation failed",
             errors = new Dictionary<string, CodedError[]>
             {
-                { "$", [new CodedError("InvalidValue", "Resource is immutable")] }
+                { "email", [new CodedError("InvalidValue", "This value is not accepted")] }
             }
         };
 
@@ -140,10 +140,53 @@ public class ProblemDetailsHttpClientTests
             editContext.GetValidationMessages(FieldIdentifier.Create(() => sources.RootError)));
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task SendContextAwareAsync_MapsRootErrorsByCode_AndKeyedErrorsByPath(bool disambiguated)
+    {
+        // Arrange
+        var problem = new
+        {
+            type = ErrorTypes.InvalidRequest,
+            status = 400,
+            title = "Bad request",
+            errors = new Dictionary<string, CodedError[]>
+            {
+                {
+                    "$",
+                    [
+                        new CodedError("DuplicateEmail", "The email is duplicate."),
+                        new CodedError("ConcurrencyFailure", "The user was modified.")
+                    ]
+                },
+                {
+                    ResolveKeyFormat("email", "body", disambiguated),
+                    [new CodedError("InvalidValue", "This value is not accepted")]
+                }
+            }
+        };
+
+        ProblemDetailsHttpClient client = CreateSut(problem, disambiguated);
+        IdentityModel model = new() { Email = "duplicate@example.com" };
+        DataBindingSources sources = new() { Body = model };
+        EditContext editContext = new(sources);
+        HttpRequestMessage req = new(HttpMethod.Post, "/mixed-errors");
+
+        // Act
+        await client.SendContextAwareAsync(editContext, req, CancellationToken.None);
+
+        // Assert
+        Assert.Equal(["The email is duplicate.", "This value is not accepted"],
+            editContext.GetValidationMessages(FieldIdentifier.Create(() => model.Email)));
+        Assert.Equal(["The user was modified."],
+            editContext.GetValidationMessages(FieldIdentifier.Create(() => sources.RootError)));
+    }
+
     [Scanned]
     private class IdentityModel
     {
-        [Scanned, IdentityCode("DuplicateEmail")]
+        [Scanned, ErrorCode("DuplicateEmail")]
         public string Email { get; set; } = string.Empty;
     }
 
@@ -191,10 +234,10 @@ public class ProblemDetailsHttpClientTests
         ]);
         IModelKeyPathVisitor modelVisitor = new ModelKeyPathVisitor(walkerFactory, accessorProvider);
         IErrorMappingFactory errorMappingFactory = new DefaultErrorMappingFactory(modelVisitor);
-        IErrorMappingFactory identityErrorMappingFactory =
-            new IdentityErrorsMappingFactory(new TypeScannerFactory(new TypeCache()));
+        IErrorMappingFactory rootErrorMappingFactory =
+            new RootErrorsMappingFactory(new TypeScannerFactory(new TypeCache()));
 
-        new ProblemDetailsHttpClientOptionsSetup(errorMappingFactory, identityErrorMappingFactory).Configure(options);
+        new ProblemDetailsHttpClientOptionsSetup(errorMappingFactory, rootErrorMappingFactory).Configure(options);
 
         return new ProblemDetailsHttpClient(httpClient, Options.Create(options));
     }

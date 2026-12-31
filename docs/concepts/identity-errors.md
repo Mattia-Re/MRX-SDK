@@ -45,22 +45,26 @@ the root key:
 
 Passing a successful `IdentityResult` throws an `ArgumentException`.
 
+Outside of a controller, call `result.ThrowIfFailed()` instead: see
+[Throwing Coded Errors](throwing-coded-errors.md). That response has type `/errors/invalid-request`. The
+client places the errors the same way, because it looks at the `$` key and not at the type.
+
 ## Client
 
 Mark the properties that should receive an error with
-[`IdentityCode`](xref:MRX.UI.ErrorsAutoWiring.Wiring.IdentityCodeAttribute), and the classes that
+[`ErrorCode`](xref:MRX.UI.ErrorsAutoWiring.Wiring.ErrorCodeAttribute), and the classes that
 declare them with [`Scanned`](xref:MRX.Reflection.Attributes.ScannedAttribute):
 
 ```csharp
 [Scanned]
 public class RegisterRequest
 {
-    [IdentityCode("DuplicateEmail")]
-    [IdentityCode("InvalidEmail")]
+    [ErrorCode("DuplicateEmail")]
+    [ErrorCode("InvalidEmail")]
     public string Email { get; set; } = "";
 
-    [IdentityCode("PasswordTooShort")]
-    [IdentityCode("PasswordRequiresDigit")]
+    [ErrorCode("PasswordTooShort")]
+    [ErrorCode("PasswordRequiresDigit")]
     public string Password { get; set; } = "";
 }
 ```
@@ -98,15 +102,17 @@ public class RegisterRequest
 [Scanned]
 public class Credentials
 {
-    [IdentityCode("PasswordTooShort")]
+    [ErrorCode("PasswordTooShort")]
     public string Password { get; set; } = "";
 }
 ```
 
 > [!IMPORTANT]
 > A claim is ignored, and its error goes to `RootError`, if the class is not marked `[Scanned]`, or
-> if the property sits inside a collection. An `[IdentityCode]` placed on a nested object property is
+> if the property sits inside a collection. An `[ErrorCode]` placed on a nested object property is
 > also ignored: put it on a property inside that object. Only classes can be scanned, not structs.
+
+Any other `$` error is also placed by code, so `[ErrorCode]` can claim your own codes too.
 
 Identity error responses don't need the `X-Disambiguated` header, because the root key never carries a
 binding source prefix.

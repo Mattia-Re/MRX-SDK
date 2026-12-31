@@ -11,21 +11,21 @@ namespace MRX.UI.ErrorsAutoWiring.Tests.Wiring;
 
 [Scanned]
 public record SimpleTestUser(
-    [property: IdentityCode("DuplicateEmail"), Scanned] string Email
+    [property: ErrorCode("DuplicateEmail"), Scanned] string Email
 );
 
 [Scanned]
 public record ComplexTestUser(
     [property: Scanned] SimpleTestUser SimpleUser,
-    [property: IdentityCode("DuplicateEmail"), Scanned] int Age
+    [property: ErrorCode("DuplicateEmail"), Scanned] int Age
 );
 
 [Scanned]
 public record PasswordTestUser(
-    [property: IdentityCode("PasswordTooShort"), IdentityCode("PasswordRequiresDigit")] string Password
+    [property: ErrorCode("PasswordTooShort"), ErrorCode("PasswordRequiresDigit")] string Password
 );
 
-public class IdentityErrorMappingFactoryTests
+public class RootErrorsMappingFactoryTests
 {
     [Fact]
     public void CreateErrorFieldMap_returns_bound_properties_on_simple_type()
@@ -36,7 +36,7 @@ public class IdentityErrorMappingFactoryTests
         
         IErrorMappingFactory mappingFactory =
             scope.ServiceProvider.GetRequiredKeyedService<IErrorMappingFactory>(
-                ErrorsAutoWiringDependencyInjectionConstants.IdentityErrorsMappingFactoryKey);
+                ErrorsAutoWiringDependencyInjectionConstants.RootErrorsMappingFactoryKey);
         
         SimpleTestUser user = new("duplicate@example.com");
         EditContext editContext = new(new DataBindingSources
@@ -65,7 +65,7 @@ public class IdentityErrorMappingFactoryTests
         
         IErrorMappingFactory mappingFactory =
             scope.ServiceProvider.GetRequiredKeyedService<IErrorMappingFactory>(
-                ErrorsAutoWiringDependencyInjectionConstants.IdentityErrorsMappingFactoryKey);
+                ErrorsAutoWiringDependencyInjectionConstants.RootErrorsMappingFactoryKey);
         
         ComplexTestUser user = new(new SimpleTestUser("duplicate@example.com"), 18);
         EditContext editContext = new(new DataBindingSources
@@ -139,7 +139,7 @@ public class IdentityErrorMappingFactoryTests
         using ServiceProvider sp = BuildServiceProvider();
 
         return sp.GetRequiredKeyedService<IErrorMappingFactory>(
-                ErrorsAutoWiringDependencyInjectionConstants.IdentityErrorsMappingFactoryKey)
+                ErrorsAutoWiringDependencyInjectionConstants.RootErrorsMappingFactoryKey)
             .CreateErrorFieldMap(new EditContext(sources), new() { { "$", errors } }, disambiguated: false);
     }
 

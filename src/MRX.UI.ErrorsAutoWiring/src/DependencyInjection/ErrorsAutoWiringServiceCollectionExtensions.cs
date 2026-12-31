@@ -35,7 +35,7 @@ public static class ErrorsAutoWiringServiceCollectionExtensions
 
             services.TryAddTransient<IModelKeyPathVisitor, ModelKeyPathVisitor>();
             services.TryAddKeyedTransient<IErrorMappingFactory, DefaultErrorMappingFactory>(ErrorsAutoWiringDependencyInjectionConstants.ErrorsMappingFactoryKey);
-            services.TryAddKeyedTransient<IErrorMappingFactory, IdentityErrorsMappingFactory>(ErrorsAutoWiringDependencyInjectionConstants.IdentityErrorsMappingFactoryKey);
+            services.TryAddKeyedTransient<IErrorMappingFactory, RootErrorsMappingFactory>(ErrorsAutoWiringDependencyInjectionConstants.RootErrorsMappingFactoryKey);
 
             services.TryAddEnumerable(
                 ServiceDescriptor
