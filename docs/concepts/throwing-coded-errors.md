@@ -29,13 +29,20 @@ throw new CodedErrorsException(
     ("address.street", new CodedError("Unknown", "Unknown street.")));
 ```
 
+Pass a status code first to replace the default **400**:
+
+```csharp
+throw new CodedErrorsException(409, new CodedError("AlreadyShipped", "This order has already been shipped."));
+```
+
 Errors without a key go under `$`. Keys follow the same rules as the keyed `CodedErrors` overloads,
 including the binding source prefix when the action uses [`[Disambiguate]`](disambiguation.md).
 
-For ASP.NET Core Identity, `ThrowIfFailed` throws the errors of a failed `IdentityResult`:
+For ASP.NET Core Identity, `ThrowIfFailed` from the `MRX.Core.Identity` package throws the errors of a failed
+`IdentityResult` (see [Identity Errors](identity-errors.md)):
 
 ```csharp
-using MRX.Core.Errors;
+using MRX.Core.Identity;
 
 IdentityResult result = await userManager.CreateAsync(user, command.Password);
 result.ThrowIfFailed();
@@ -43,18 +50,17 @@ result.ThrowIfFailed();
 
 ## One type per response
 
-The response type is `/errors/invalid-request` with status **400** by default. The type belongs to the
+The response type is `/errors/invalid-request` with status **400** by default. The title follows the status
+code, e.g. "Conflict" for 409, unless you set `Title`. The type belongs to the
 exception, not to each error, so a response always has exactly one. Derive from the exception to
 describe a different problem:
 
 ```csharp
 public class OutOfStockException : CodedErrorsException
 {
-    public OutOfStockException() : base(new CodedError("OutOfStock", "The item is out of stock."))
+    public OutOfStockException() : base(409, new CodedError("OutOfStock", "The item is out of stock."))
     {
         Type = "/errors/out-of-stock";
-        StatusCode = 409;
-        Title = "Conflict";
     }
 }
 ```
@@ -87,7 +93,7 @@ public class TimeoutExceptionHandler : IExceptionHandler
         if (exception is not TimeoutException) return false;
 
         await httpContext.WriteCodedErrorsAsync(
-            new CodedErrorsException(new CodedError("Timeout", "Try again.")) { StatusCode = 503 },
+            new CodedErrorsException(503, new CodedError("Timeout", "Try again.")),
             cancellationToken);
         return true;
     }

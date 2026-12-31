@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Reflection;
 using Microsoft.AspNetCore.Components.Forms;
 using MRX.Core.Common.ModelBinding;
@@ -13,12 +12,11 @@ namespace MRX.UI.ErrorsAutoWiring.Wiring;
 /// <param name="scannerFactory">Creates the scanners used to find the claiming properties.</param>
 public class RootErrorsMappingFactory(ITypeScannerFactory scannerFactory) : IErrorMappingFactory
 {
-    private readonly Dictionary<Type, Dictionary<FieldIdentifier, ErrorCodeAttribute[]>> _typeBindsCache = [];
-    
     /// <inheritdoc />
     /// <remarks>Error keys and <paramref name="disambiguated"/> are ignored: only the error codes are used.</remarks>
     /// <exception cref="InvalidOperationException">The model of <paramref name="editContext"/> is not a <see cref="DataBindingSources"/>.</exception>
-    public Dictionary<FieldIdentifier, List<CodedError>> CreateErrorFieldMap(EditContext editContext, Dictionary<string, CodedError[]> errors, bool disambiguated)
+    public Dictionary<FieldIdentifier, List<CodedError>> CreateErrorFieldMap(EditContext editContext,
+        Dictionary<string, CodedError[]> errors, bool disambiguated)
     {
         // We only know how to operate on a DataBindingSources object as it is the required EditContext model type
         // to hold request data

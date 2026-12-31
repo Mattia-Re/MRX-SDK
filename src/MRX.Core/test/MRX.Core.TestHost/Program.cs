@@ -6,10 +6,7 @@ WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddMrxModelBindingValidation(options =>
 {
-    options.ModelBindingOptions = bindingOptions =>
-    {
-        bindingOptions.DefaultNamingPolicy = JsonNamingPolicy.SnakeCaseUpper;
-    };
+    options.DefaultNamingPolicy = JsonNamingPolicy.SnakeCaseUpper;
 });
 
 builder.Services.AddMrxExceptionHandler();

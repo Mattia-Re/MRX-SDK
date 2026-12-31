@@ -4,9 +4,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Primitives;
+using MRX.Core.Common.Errors;
+using MRX.Core.Errors;
 using MRX.Core.ModelBinding.Attributes;
-using JsonPathMatching = MRX.Json.Path.JsonPathMatching;
 
 namespace MRX.Core.ModelBinding.Validation;
 
@@ -55,13 +55,12 @@ internal class MrxObjectModelValidator(
             ?.BindingInfo?.BindingSource;
 
         // We make prefixing with binding source opt-in by adding DisambiguateAttribute to the action or controller.
-        bool shouldDisambiguate = actionContext.ActionDescriptor.EndpointMetadata.OfType<DisambiguateAttribute>().Any();
+        bool shouldDisambiguate = CodedErrorsFormat.IsDisambiguated(actionContext.ActionDescriptor.EndpointMetadata);
 
         // It is useful to signal the client whether error keys are prefixed with their respective binding source.
         // We add a header for this
-        actionContext.HttpContext.Response.Headers.TryAdd(
-            "X-Disambiguated",
-            new StringValues(shouldDisambiguate.ToString()?.ToLowerInvariant()));
+        CodedErrorsFormat.AddDisambiguatedHeader(httpContext.Response,
+            actionContext.ActionDescriptor.EndpointMetadata);
 
         // Keep track of keys we've already transformed. Either get the list of keys set by the previous
         // call or create an empty one
@@ -86,12 +85,13 @@ internal class MrxObjectModelValidator(
                 // Resolve the appropriate prefix based on the binding source of the parameter that is
                 // being validated or fallback to root ($)
                 string? bindingSourcePrefix = shouldDisambiguate
-                    ? $"{bindingSource?.DisplayName ?? "$"}."
+                    ? $"{bindingSource?.DisplayName ?? CodedErrorsProtocol.RootKey}."
                     : null;
 
                 // Per ADR-001 APIs must return consistent casing in error keys. We use a casing function
                 // to apply the same casing to every JSON path token
-                string formattedKey = CaseKey($"{bindingSourcePrefix}{key.TrimStart("$.")}");
+                string formattedKey = CodedErrorsFormat.FormatKey(
+                    $"{bindingSourcePrefix}{key.TrimStart("$.")}", _bindingOptions);
 
                 foreach (ModelError err in valueErrors)
                 {
@@ -139,12 +139,6 @@ internal class MrxObjectModelValidator(
                 }
             }
         }
-    }
-
-    private string CaseKey(string path)
-    {
-        return JsonPathMatching.JsonPathKeys()
-            .Replace(path, m => _bindingOptions.ErrorKeyNamingPolicy.ConvertName(m.Value));
     }
 
     /// <summary>

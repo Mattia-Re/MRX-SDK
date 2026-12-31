@@ -9,32 +9,29 @@ decides which field each code belongs to.
 
 ## Server
 
-The `IdentityErrors` extension methods on `ControllerBase` accept a single `IdentityError`, a sequence
-of them, or a failed `IdentityResult`:
+Install the package. It doesn't need the ASP.NET Core shared framework, so an application layer can use it
+too:
 
-```csharp
-using MRX.Core.Errors;
-
-[HttpPost("register")]
-public async Task<IActionResult> Register(RegisterRequest request)
-{
-    IdentityResult result = await userManager.CreateAsync(new User(request.Email), request.Password);
-
-    if (!result.Succeeded)
-        return this.IdentityErrors(result);
-
-    return NoContent();
-}
+```
+dotnet add package MRX.Core.Identity
 ```
 
-The response is a **400** `ProblemDetails` with type `/errors/identity-errors`
-([`ErrorTypes.IdentityErrors`](xref:MRX.Core.Common.Errors.ErrorTypes)). All errors are listed under
-the root key:
+`ThrowIfFailed` throws the errors of a failed `IdentityResult`, and does nothing if it succeeded:
+
+```csharp
+using MRX.Core.Identity;
+
+IdentityResult result = await userManager.CreateAsync(user, command.Password);
+result.ThrowIfFailed();
+```
+
+With the exception handler from [Throwing Coded Errors](throwing-coded-errors.md#setup), the response is a
+**400** `ProblemDetails` that lists the errors under the root key:
 
 ```json
 {
-  "type": "/errors/identity-errors",
-  "title": "Bad request",
+  "type": "/errors/invalid-request",
+  "title": "Bad Request",
   "status": 400,
   "detail": "One or more errors occurred",
   "errors": {
@@ -43,11 +40,25 @@ the root key:
 }
 ```
 
-Passing a successful `IdentityResult` throws an `ArgumentException`.
+### Converting errors
 
-Outside of a controller, call `result.ThrowIfFailed()` instead: see
-[Throwing Coded Errors](throwing-coded-errors.md). That response has type `/errors/invalid-request`. The
-client places the errors the same way, because it looks at the `$` key and not at the type.
+To do something else with the errors, convert them to
+[`CodedError`](xref:MRX.Core.Common.ModelBinding.CodedError):
+
+```csharp
+CodedError one = identityError.ToCodedError();
+CodedError[] many = identityErrors.ToCodedErrors(); // any IEnumerable<IdentityError>
+CodedError[] failed = identityResult.ToCodedErrors(); // empty if the result succeeded
+```
+
+For example, throw them with another status code, or return them from a controller with
+[`CodedErrors`](returning-coded-errors.md):
+
+```csharp
+throw new CodedErrorsException(409, result.ToCodedErrors());
+
+return this.CodedErrors(result.ToCodedErrors());
+```
 
 ## Client
 

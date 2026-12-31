@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
+using MRX.Core.Common.Errors;
 using MRX.Core.Common.ModelBinding;
 using MRX.Core.ModelBinding;
 using MRX.Core.ModelBinding.Attributes;
@@ -12,6 +14,13 @@ namespace MRX.Core.Errors;
 /// <summary>The parts of the coded errors response format shared by controller results and exception handling.</summary>
 internal static class CodedErrorsFormat
 {
+    /// <summary>The default detail of validation errors.</summary>
+    public const string ValidationDetail = "One or more validation errors occurred";
+
+    /// <summary>The standard phrase of a status code, or <see langword="null" /> if it has none.</summary>
+    public static string? DefaultTitle(int statusCode) =>
+        ReasonPhrases.GetReasonPhrase(statusCode) is { Length: > 0 } phrase ? phrase : null;
+
     /// <summary>
     ///     Applies the <see cref="ModelBindingOptions.ErrorKeyNamingPolicy" /> configured in the SDK options to every
     ///     JSON path token of the error keys, so they match the casing of model binding validation errors (ADR-001).
@@ -27,18 +36,24 @@ internal static class CodedErrorsFormat
             return errors.ToDictionary();
 
         return errors
-            .GroupBy(e => JsonPathMatching.JsonPathKeys()
-                .Replace(e.Key, m => options.ErrorKeyNamingPolicy.ConvertName(m.Value)))
+            .GroupBy(e => FormatKey(e.Key, options))
             .ToDictionary(g => g.Key, g => g.SelectMany(e => e.Value).ToArray());
     }
 
+    /// <summary>Applies the <see cref="ModelBindingOptions.ErrorKeyNamingPolicy" /> to every token of a key.</summary>
+    public static string FormatKey(string key, ModelBindingOptions options) =>
+        JsonPathMatching.JsonPathKeys().Replace(key, m => options.ErrorKeyNamingPolicy.ConvertName(m.Value));
+
+    /// <summary>Whether the endpoint prefixes error keys with their binding source.</summary>
+    public static bool IsDisambiguated(IEnumerable<object>? endpointMetadata) =>
+        endpointMetadata?.OfType<DisambiguateAttribute>().Any() ?? false;
+
     /// <summary>
-    ///     Sets the "X-Disambiguated" header if absent. The client requires it to map keyed errors, and the validator
-    ///     only sets it during model validation.
+    ///     Sets the "X-Disambiguated" header if absent. The client requires it to map keyed errors.
     /// </summary>
     public static void AddDisambiguatedHeader(HttpResponse response, IEnumerable<object>? endpointMetadata)
     {
-        bool disambiguated = endpointMetadata?.OfType<DisambiguateAttribute>().Any() ?? false;
-        response.Headers.TryAdd("X-Disambiguated", new StringValues(disambiguated.ToString().ToLowerInvariant()));
+        response.Headers.TryAdd(CodedErrorsProtocol.DisambiguatedHeader,
+            new StringValues(IsDisambiguated(endpointMetadata) ? "true" : "false"));
     }
 }

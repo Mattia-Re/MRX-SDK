@@ -4,6 +4,8 @@
     "projects": [
       "MRX.Core/src/MRX.Core.csproj",
       "MRX.Core.Common/src/MRX.Core.Common.csproj",
+      "MRX.Core.Identity/src/MRX.Core.Identity.csproj",
+      "MRX.Core.Identity/test/MRX.Core.Identity.Tests/MRX.Core.Identity.Tests.csproj",
       "MRX.Core/test/MRX.Core.TestHost/MRX.Core.TestHost.csproj",
       "MRX.Core/test/MRX.Core.Tests/MRX.Core.Tests.csproj"
     ]

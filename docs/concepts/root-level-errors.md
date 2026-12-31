@@ -3,7 +3,7 @@
 ## What a root-level error is
 
 Not every validation error can be attributed to a specific field. The validation visitor installed
-by [`ConfigureMrxModelBindingValidation`](xref:MRX.Core.ModelBinding.ModelBindingConfigurationExtensions)
+by [`AddMrxModelBindingValidation`](xref:MRX.Core.DependencyInjection.ModelBindingConfigurationExtensions)
 suppresses top-level `[Required]` validation for unbound body parameters, so an invalid or missing
 request body doesn't add a spurious property-level error — but that doesn't mean an endpoint can
 never need to report an error that isn't about any one property. An error can concern the request

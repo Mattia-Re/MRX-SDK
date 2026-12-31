@@ -38,9 +38,13 @@ public static class CodedErrorsHttpContextExtensions
             {
                 Type = exception.Type,
                 Status = exception.StatusCode,
-                Title = exception.Title,
+                Title = exception.Title ?? CodedErrorsFormat.DefaultTitle(exception.StatusCode),
                 Detail = exception.Detail,
-                Extensions = { ["errors"] = CodedErrorsFormat.NormalizeKeys(httpContext, exception.Errors) }
+                Extensions =
+                {
+                    [CodedErrorsProtocol.ErrorsExtension] =
+                        CodedErrorsFormat.NormalizeKeys(httpContext, exception.Errors)
+                }
             };
 
             IProblemDetailsService? service = httpContext.RequestServices.GetService<IProblemDetailsService>();

@@ -25,22 +25,17 @@ reads on the client.
 
 The extensions are in the `MRX.Core.Errors` namespace.
 
-> [!NOTE]
-> Upgrading from `MRX.Core` 1.1.0-rc3: `CodedErrors` moved from `MRX.Core.ControllerBaseExtensions` to
-> [`MRX.Core.Errors.CodedErrorsExtensions`](xref:MRX.Core.Errors.CodedErrorsExtensions). Add
-> `using MRX.Core.Errors;` where you call it.
-
 ## Overloads
 
 | Overload | Errors are keyed under |
 | --- | --- |
 | `CodedErrors(params IEnumerable<CodedError> errors)` | `$` ([root-level](root-level-errors.md)) |
-| `CodedErrors(IEnumerable<CodedError> errors, string? type, int? statusCode, string? detail, string? title)` | `$` |
+| `CodedErrors(IEnumerable<CodedError> errors, string? type, int statusCode, string? detail, string? title)` | `$` |
 | `CodedErrors(params (string Key, CodedError Error)[] errors)` | the given key of each error |
-| `CodedErrors((string Key, CodedError Error)[] errors, string? type, int? statusCode, string? detail, string? title)` | the given key of each error |
+| `CodedErrors((string Key, CodedError Error)[] errors, string? type, int statusCode, string? detail, string? title)` | the given key of each error |
 
-Without fill-ins the response uses **400**, the title **"Bad request"**, the detail
-**"One or more validation errors occured"**, and the default `type` of `Problem`.
+Without fill-ins the response uses **400**, the detail **"One or more validation errors occurred"** and the
+type `/errors/invalid-request`. The title follows the status code, e.g. **"Bad Request"** for 400.
 
 ### Overriding the defaults
 
@@ -52,8 +47,7 @@ are optional:
 return this.CodedErrors(
     [new CodedError("OutOfStock", "The item is out of stock.")],
     type: null,
-    statusCode: StatusCodes.Status409Conflict,
-    title: "Conflict");
+    statusCode: StatusCodes.Status409Conflict); // the title is "Conflict"
 ```
 
 ### Attaching errors to fields

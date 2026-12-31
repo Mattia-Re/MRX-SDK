@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Components.Forms;
+using MRX.Core.Common.Errors;
 using MRX.Core.Common.ModelBinding;
 using MRX.UI.ErrorsAutoWiring.Abstractions;
 using MRX.UI.ErrorsAutoWiring.Http;
@@ -33,7 +34,7 @@ public class DefaultErrorMappingFactory(IModelKeyPathVisitor modelVisitor) : IEr
         {
             // Group keys by source and strip trim from start by Length(key + dot)
             Dictionary<string, string[]> sourceKeys = errors.Keys
-                .Where(k => k != "$")
+                .Where(k => k != CodedErrorsProtocol.RootKey)
                 .GroupBy(k => k.Split('.')[0])
                 .ToDictionary(
                     g => g.Key.ToLowerInvariant(),

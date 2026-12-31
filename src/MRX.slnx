@@ -42,10 +42,12 @@
     
     <Folder Name="/src/MRX.Core/">
         <Project Path="MRX.Core.Common/src/MRX.Core.Common.csproj" />
+        <Project Path="MRX.Core.Identity/src/MRX.Core.Identity.csproj" />
         <Project Path="MRX.Core/src/MRX.Core.csproj" />
     </Folder>
 
     <Folder Name="/test/MRX.Core/">
+        <Project Path="MRX.Core.Identity/test/MRX.Core.Identity.Tests/MRX.Core.Identity.Tests.csproj" />
         <Project Path="MRX.Core/test/MRX.Core.TestHost/MRX.Core.TestHost.csproj" />
         <Project Path="MRX.Core/test/MRX.Core.Tests/MRX.Core.Tests.csproj" />
     </Folder>

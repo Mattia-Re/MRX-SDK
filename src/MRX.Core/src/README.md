@@ -5,9 +5,9 @@ extensions, and object model validation extensions. Requires the ASP.NET Core sh
 see [MRX.Core.Common](https://github.com/Mattia-Re/MRX-SDK) for the
 framework-agnostic types shared with client/Blazor WASM projects).
 
-The `CodedErrors` and `IdentityErrors` extensions on `ControllerBase`, in the `MRX.Core.Errors` namespace, return
-errors your own code detects in the shape the client understands. Outside of controllers, throw a
-`CodedErrorsException` and register `AddMrxExceptionHandler()`.
+The `CodedErrors` extensions on `ControllerBase`, in the `MRX.Core.Errors` namespace, return errors your own code
+detects in the shape the client understands. Outside of controllers, throw a `CodedErrorsException` and register
+`AddMrxExceptionHandler()`. For ASP.NET Core Identity errors, add `MRX.Core.Identity`.
 
 ```
 dotnet add package MRX.Core

@@ -1,8 +1,6 @@
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using MRX.Core.Common.Errors;
 using MRX.Core.Common.ModelBinding;
-using MRX.Core.Errors;
 using MRX.Core.ModelBinding.Attributes;
 
 namespace MRX.Core.TestHost.Controllers;
@@ -23,15 +21,6 @@ public class ThrowingController : ControllerBase
     [HttpGet("/throw/derived")]
     public IActionResult Derived() => throw new OutOfStockException();
 
-    [HttpGet("/throw/identity")]
-    public IActionResult Identity()
-    {
-        IdentityResult.Success.ThrowIfFailed();
-        IdentityResult.Failed(new IdentityError { Code = "DuplicateEmail", Description = "The email is taken." })
-            .ThrowIfFailed();
-        return NoContent();
-    }
-
     [HttpGet("/throw/app-coded")]
     public IActionResult AppCoded() => throw new TimeoutException();
 
@@ -40,11 +29,9 @@ public class ThrowingController : ControllerBase
 
     private class OutOfStockException : CodedErrorsException
     {
-        public OutOfStockException() : base(new CodedError("OutOfStock", "The item is out of stock."))
+        public OutOfStockException() : base(409, new CodedError("OutOfStock", "The item is out of stock."))
         {
             Type = "/errors/out-of-stock";
-            StatusCode = 409;
-            Title = "Conflict";
         }
     }
 }

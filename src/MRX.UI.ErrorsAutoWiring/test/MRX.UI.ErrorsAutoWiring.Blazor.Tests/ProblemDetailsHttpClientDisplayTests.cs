@@ -117,7 +117,7 @@ public class ProblemDetailsHttpClientDisplayTests
 
         var problem = new
         {
-            type = ErrorTypes.IdentityErrors,
+            type = ErrorTypes.InvalidRequest,
             status = 400,
             title = "Bad request",
             errors = new Dictionary<string, CodedError[]>

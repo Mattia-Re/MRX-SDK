@@ -1,10 +1,13 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
 using MRX.Core.Common.Errors;
 using MRX.Core.Common.ModelBinding;
+using MRX.Core.Errors;
 
 namespace MRX.Core.Tests;
 
@@ -53,14 +56,45 @@ public class CodedErrorsExceptionHandlerTests(WebApplicationFactory<Program> fac
         Assert.Equal("Conflict", problem.Title);
     }
 
-    [Fact]
-    public async Task ThrowIfFailed_reports_identity_errors_under_root_key()
+    [Theory]
+    [InlineData(409, null, "Conflict")]
+    [InlineData(409, "Custom title", "Custom title")]
+    [InlineData(599, null, null)] // no standard phrase
+    public async Task Title_matches_the_status_code_unless_set(int statusCode, string? title, string? expected)
     {
-        HttpResponseMessage res = await _client.GetAsync("/throw/identity");
-        (ProblemDetails problem, Dictionary<string, CodedError[]> errors) = await ReadAsync(res);
+        await using ServiceProvider services = new ServiceCollection().BuildServiceProvider();
+        using MemoryStream body = new();
+        DefaultHttpContext context = new() { RequestServices = services, Response = { Body = body } };
 
-        Assert.Equal(ErrorTypes.InvalidRequest, problem.Type);
-        Assert.Equal([new CodedError("DuplicateEmail", "The email is taken.")], Assert.Single(errors).Value);
+        await context.WriteCodedErrorsAsync(
+            new CodedErrorsException(statusCode, new CodedError("A", "first")) { Title = title });
+
+        using JsonDocument json = JsonDocument.Parse(body.ToArray());
+        Assert.Equal(expected,
+            json.RootElement.TryGetProperty("title", out JsonElement actual) ? actual.GetString() : null);
+    }
+
+    [Fact]
+    public void Constructors_set_the_status_code_and_errors()
+    {
+        CodedError error = new("A", "first");
+        CodedErrorsException[] exceptions =
+        [
+            new(409, error),
+            new(409, new List<CodedError> { error }),
+            new(409, ("$", error)),
+            new(409, new Dictionary<string, CodedError[]> { ["$"] = [error] })
+        ];
+
+        Assert.All(exceptions, e =>
+        {
+            Assert.Equal(409, e.StatusCode);
+            Assert.Equal([error], e.Errors["$"]);
+        });
+        Assert.Equal(400, new CodedErrorsException(error).StatusCode);
+
+        CodedErrorsException keyed = new(409, ("address.street", error), ("$", error));
+        Assert.Equal(["address.street", "$"], keyed.Errors.Keys);
     }
 
     [Fact]
